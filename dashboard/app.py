@@ -23,6 +23,9 @@ REPORT_URL = "https://sumon-cse83.github.io/dan-cake-analytics/report.pdf"
 REPORT_PDF = Path(__file__).resolve().parents[1] / "template_report" / "thesis.pdf"
 SITE_URL = "https://sumon-cse83.github.io/dan-cake-analytics/"
 REPO_URL = "https://github.com/sumon-cse83/dan-cake-analytics"
+AUTHOR = {"name": "Md. Jahangir Alam", "batch": "2025-2026", "id": "253032"}   # as on the report's certificate page
+PROGRAMME = ("Professional Masters in Information Technology (PMIT), Institute of Information Technology, "
+             "Jahangirnagar University")
 
 st.set_page_config(page_title="Dan Cake Analytics", page_icon="🍰", layout="wide")
 px.defaults.color_discrete_sequence = PALETTE
@@ -73,6 +76,9 @@ def bdt(x, unit="M"):
 # ------------------------------------------------------------------ sidebar: navigation + global filters
 st.sidebar.title("🍰 Dan Cake Analytics")
 st.sidebar.caption("Intelligent data-analytics & ML framework · 500,000 transactions · 2020–2026")
+st.sidebar.markdown(f"**Prepared by:** {AUTHOR['name']}  \n**Batch (Session):** {AUTHOR['batch']}  \n"
+                    f"**ID:** {AUTHOR['id']}")
+st.sidebar.caption(PROGRAMME)
 PAGES = ["Executive overview", "Trends & seasonality", "Products & portfolio", "Markets & customers", "Demand forecast",
          "Machine-learning models", "Anomaly monitor", "Insights & recommendations", "Data quality & method"]
 SLUGS = ["overview", "trends", "products", "markets", "forecast", "models", "anomalies", "insights", "quality"]
@@ -395,6 +401,8 @@ else:
     st.markdown("**An Intelligent Data Analytics and Machine Learning Framework for Predictive Business "
                 "Decision-Making** – *A Case Study of 500,000 Sales Transactions of Dan Cake Bangladesh* "
                 "(MSc project report).")
+    st.markdown(f"Prepared by **{AUTHOR['name']}** · Batch (Session) **{AUTHOR['batch']}** · ID **{AUTHOR['id']}** · "
+                f"{PROGRAMME}.")
     b = st.columns(4)
     b[0].link_button("📄 Read the report (PDF)", REPORT_URL, use_container_width=True)
     if REPORT_PDF.exists():
