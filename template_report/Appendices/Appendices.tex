@@ -1,0 +1,134 @@
+\appendix{Example SQL Queries}
+\addcontentsline{toc}{chap}{\protect\numberline{\hbox{ }\hfill\bf A.\hspace{5pt}}{\bf Example SQL Queries}}
+
+The queries run on the SQLite star schema of Figure~4.4 (\texttt{data/\penalty0\relax{}warehouse/\penalty0\relax{}dancake.db}), reproduce key figures of Section~5.1 and work with little or no change in PostgreSQL, MySQL or Power BI.
+
+\begin{center}
+\textbf{Listing A.1:} Analytical SQL queries on the star schema
+\end{center}
+
+\begin{singlespace}\fontsize{7.9}{9.4}\selectfont
+\begin{verbatim}
+-- 1. Annual net sales, units and average order value
+SELECT d.year,
+      COUNT(*)                        AS orders,
+      SUM(f.quantity)                  AS units,
+      ROUND(SUM(f.net_sales_bdt), 0)  AS net_sales,
+      ROUND(AVG(f.net_sales_bdt), 1)  AS avg_order_value
+FROM fact_sales f JOIN dim_date d ON d.date_id = f.date_id
+GROUP BY d.year ORDER BY d.year;
+
+-- 2. Category share of net sales
+SELECT p.category,
+      ROUND(SUM(f.net_sales_bdt) * 100.0 / (SELECT SUM(net_sales_bdt) FROM fact_sales), 2) AS share_pct
+FROM fact_sales f JOIN dim_product p ON p.product_id = f.product_id
+GROUP BY p.category ORDER BY share_pct DESC;
+
+-- 3. Region x channel matrix with average units per order
+SELECT s.region, s.channel,
+      ROUND(SUM(f.net_sales_bdt) / 1e6, 2) AS net_sales_m,
+      ROUND(AVG(f.quantity), 2)            AS units_per_order
+FROM fact_sales f JOIN dim_segment s ON s.segment_id = f.segment_id
+GROUP BY s.region, s.channel ORDER BY net_sales_m DESC;
+
+-- 4. Month-of-year seasonality (average monthly sales over complete years)
+SELECT d.month, ROUND(AVG(m.net) / 1e6, 2) AS avg_net_sales_m
+FROM (SELECT d.year, d.month, SUM(f.net_sales_bdt) AS net
+      FROM fact_sales f JOIN dim_date d ON d.date_id = f.date_id
+      WHERE d.year BETWEEN 2020 AND 2025
+      GROUP BY d.year, d.month) m
+JOIN (SELECT DISTINCT month FROM dim_date) d ON d.month = m.month
+GROUP BY d.month ORDER BY d.month;
+
+-- 5. Top 10 products with year-over-year growth 2024 -> 2025
+WITH y AS (
+  SELECT f.product_id, d.year, SUM(f.net_sales_bdt) AS net
+  FROM fact_sales f JOIN dim_date d ON d.date_id = f.date_id
+  GROUP BY f.product_id, d.year)
+SELECT p.product_name, ROUND(a.net / 1e6, 2) AS net_2025_m,
+      ROUND((a.net / b.net - 1) * 100, 1)    AS growth_pct
+FROM y a JOIN y b ON a.product_id = b.product_id AND a.year = 2025 AND b.year = 2024
+JOIN dim_product p ON p.product_id = a.product_id
+ORDER BY a.net DESC LIMIT 10;
+
+-- 6. Discount cost by channel
+SELECT s.channel, ROUND(SUM(f.discount_bdt) / 1e6, 2) AS discount_m,
+      ROUND(SUM(f.discount_bdt) * 100.0 / SUM(f.gross_sales_bdt), 2) AS discount_rate_pct
+FROM fact_sales f JOIN dim_segment s ON s.segment_id = f.segment_id
+GROUP BY s.channel;
+\end{verbatim}
+\end{singlespace}
+
+\appendix{Reproducing and Deploying the Project}
+\addcontentsline{toc}{chap}{\protect\numberline{\hbox{ }\hfill\bf B.\hspace{5pt}}{\bf Reproducing and Deploying the Project}}
+
+This appendix gives the steps needed to rebuild every result, figure and table of the report from the raw data, and to deploy the dashboard and website free of charge.
+
+\section{Project structure}
+
+The repository is organised as follows; every folder marked as generated is rebuilt by \texttt{run\_pipeline.py}.
+
+\begin{singlespace}\scriptsize
+\begin{verbatim}
+dan_cake_project/
+  run_pipeline.py          one command for the whole framework
+  src/dancake/            config, data, eda, features, forecasting, classification,
+                          clustering, anomaly, insights, export, website
+  dashboard/app.py        Streamlit dashboard
+  data/  processed/ warehouse/ dashboard/  generated data
+  outputs/ metrics/ tables/ models/          generated results
+  report/  main.tex, chapters/, figures/, tables/, generated/
+  docs/                    project website (GitHub Pages)
+  algorithms/              one lesson per algorithm (01-09), common.py,
+                          export_to_report.py, outputs/
+  tools/                  capture_screenshots.py (report screenshots)
+  01_...07_*.py            hands-on preprocessing and predictive-analytics scripts
+  sql/  tests/  guides/
+\end{verbatim}
+\end{singlespace}
+
+\section{Running locally}
+
+\begin{singlespace}\scriptsize
+\begin{verbatim}
+python -m venv .venv
+.venv\Scripts\activate            # Windows  (source .venv/bin/activate on macOS/Linux)
+pip install -r requirements.txt
+python run_pipeline.py            # about 20 minutes
+python -m pytest tests            # automated tests
+streamlit run dashboard/app.py    # open http://localhost:8501
+\end{verbatim}
+\end{singlespace}
+
+\section{Running the algorithm study}
+
+Each experiment of Section~5.3 is a separate script. They can be run in order, or step by step in VS Code by clicking \textit{Run Cell} above each \texttt{\# \%\%} marker. The export script then refreshes the tables, numbers and figures of Section~5.3.
+
+\begin{singlespace}\scriptsize
+\begin{verbatim}
+python algorithms/01_linear_regression.py      # ... up to 09_kmeans_clustering.py
+python algorithms/export_to_report.py          # update report tables and numbers
+python tools/capture_screenshots.py            # refresh dashboard screenshots
+                                                # (dashboard running on port 8510)
+\end{verbatim}
+\end{singlespace}
+
+\section{Free deployment (as carried out)}
+
+\begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
+    \item[1.] A public GitHub repository for this project was created and the necessary files have been pushed to it (\url{https://github.com/sumon-cse83/dan-cake-analytics}). The raw data (in the form of CSV files) as well as the intermediate results have been placed in the .gitignore file. The small amount of data needed for the dashboard has been included.
+    \item[2.] \textbf{Dashboard:} in Streamlit Community Cloud, signed in with GitHub, \textit{Create app} $\rightarrow$ \textit{Deploy a public app from GitHub}; repository \texttt{sumon-cse83/\penalty0\relax{}dan-cake-analytics}, branch \texttt{main}, file \texttt{dashboard/\penalty0\relax{}app.py}, app address \texttt{dan-cake-analytics}. The app is live at \url{https://dan-cake-analytics.streamlit.app}.
+    \item[3.] \textbf{Website:} GitHub Pages was enabled for branch \texttt{main}, folder \texttt{/\penalty0\relax{}docs}. The site is live at \url{https://sumon-cse83.github.io/dan-cake-analytics}.
+    \item[4.] The website was regenerated with the real links (run inside \texttt{src}), then committed and pushed:
+\begin{singlespace}\scriptsize
+\begin{verbatim}
+python -m dancake.website --dashboard-url https://dan-cake-analytics.streamlit.app \
+                          --repo-url https://github.com/sumon-cse83/dan-cake-analytics
+\end{verbatim}
+\end{singlespace}
+    \item[5.] Every later \texttt{git pushes} to \texttt{main} redeploys both the dashboard and the website automatically (Figure 4.8).
+\end{itemize}
+
+\section{Re-using the framework for another project}
+
+For a new sales dataset only src/\penalty301\relax{}dancake/\penalty301\relax{}config.py (i.e. paths, column names, train/\penalty301\relax{}test dates) and the lists of columns in the feature functions need to change. The rest of the structure (validation, cleaning, warehouse, EDA, features, models, dashboard, insights, report) remains unchanged and can be applied to other domains like inventory, finance or even customer analytics.

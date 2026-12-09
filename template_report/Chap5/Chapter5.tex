@@ -1,0 +1,544 @@
+\chapter{Results, Evaluation and Discussion}
+\label{chap:5}
+
+In this chapter, we first present results for the descriptive question what happened? through an exploratory analysis of the data in Section 5.1. In Section 5.2, we present production models for all four functions: forecasting, classification, customer segmentation, and anomaly detection. In Section 5.3, we present and discuss results for all nine algorithms individually, followed by a presentation of decision-support produced by the program, an evaluation of the whole program, and a decision on the hypotheses tested. The answers to the research questions are presented and compared with the corresponding findings of other related studies in the literature.
+
+\section{Exploratory data analysis}
+
+The section above presents results of the exploratory data analysis for this research in order to provide an adequate description of what happened and why in the past. The results in this section were generated using the full cleaned dataset by eda.py.
+
+\subsection{Overall performance and growth}
+
+Over the whole period, the company sold 3.09 M units in 500 K orders for net sales of BDT 318.4 M. On average, each order was BDT 637.00 and there were discounts of 2.35\% on gross sales worth BDT 7.67 M. For detail see Table 5.1 and corresponding Figure 5.1. Looking at the data from first complete year to last complete year i.e. 2020 to 2025, the company experienced a constantly growing sale. In terms of net sales, the growth rate was 16.6\% at constant (compounded annually). Moreover, year to date sales in January--September of 2026 are 14.0\% up from corresponding period of 2025.
+
+\begin{table}[H]
+    \centering
+    \caption{Annual performance summary, 2020--2026}
+    \label{tab:5_1}
+    \vspace{2pt}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.0850\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1085\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1047\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.2106\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1562\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1226\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1091\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1031\linewidth-2\tabcolsep\relax}}
+    \hline
+    \textbf{Year} & \textbf{Orders} & \textbf{Units} & \textbf{Net sales (BDT M)} & \textbf{AOV (BDT)} & \textbf{Avg price} & \textbf{Disc. \%} & \textbf{YoY \%} \\ \hline
+    2020 & 74,788 & 398,005 & 28.62 & 382.7 & 72.0 & 2.34 & -- \\
+    2021 & 73,636 & 418,104 & 37.02 & 502.7 & 88.6 & 2.35 & +29.3 \\
+    2022 & 73,898 & 440,150 & 41.00 & 554.8 & 93.4 & 2.34 & +10.8 \\
+    2023 & 73,598 & 460,465 & 46.17 & 627.3 & 100.5 & 2.36 & +12.6 \\
+    2024 & 74,282 & 486,293 & 53.03 & 713.9 & 109.8 & 2.35 & +14.9 \\
+    2025 & 74,442 & 507,262 & 61.78 & 829.9 & 122.3 & 2.35 & +16.5 \\
+    2026* & 55,356 & 381,678 & 50.75 & 916.8 & 133.8 & 2.34 & -- \\ \hline
+    \end{tabular}
+    \par\vspace{4pt}{\small\raggedright \textit{Note:} * 2026 covers January--September only, so growth is not computed for it. AOV = average order value; price = mean unit selling price.\par}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=6.00in]{Chap5/Figure_5_1.png}
+    \caption{Monthly net sales with 12-month moving average (top) and monthly units sold (bottom)}
+    \label{fig:5_1}
+\end{figure}
+
+\subsubsection{Where does growth come from?}
+
+The annual growth in units averaged only 5.0\%, whereas the average selling price grew by 11.2\% per year. In order to analyze sales growth, it can even be decomposed exactly to (1 + g\textsubscript{sales}) = (1 + g\textsubscript{volume})(1 + g\textsubscript{price}). The exceptional increase in growth in 2021 resulted from the launch of higher-priced gift boxes in that year. The growth in the following years was due to regular price increases at list price, and mix changes on top of that. The limit of price-led growth, however, will be reached at some point and then test the upper end of customers' willingness to pay.
+
+\subsubsection{Is demand sensitive to price?}
+
+To examine whether demand is sensitive to price, we first need to separate the effect of price from the overall growth in demand. To this end, we estimated the price elasticity of demand by fitting a fixed-effects regression to the product-month panel (Wooldridge, 2020).
+
+To control for the size of the products, the product fixed effects $\alpha_p$ are included in the regression. To control for common market growth, year fixed effects $\alpha_y$ are included in the regression. To control for seasonality, month fixed effects $\alpha_m$ are included in the regression. The point estimate of the price elasticity of demand is $\hat{\beta}$ = 0.09. This estimate is not significantly different from zero at 5\% significance level. In other words, based on the data at hand, demand is price-inelastic. Using a simple linear regression of demand on price (without including year fixed effects) would result in a misleading positive elasticity of demand of 0.42. The reason for this is that both the price and demand variable considered in this simple regression statement increased over time, thus resulting in confounding (Shmueli, 2010).
+
+\subsection{Seasonality and calendar effects}
+
+As can be seen from Figure 5.2, sales show a clear annual cycle with December having a seasonal index of 124.8 or 124.8 times the average month of 100. In fact, October and November are also above average for the period under observation. This is because of the year-end festive period and gifting season. Of the months observed on an equal basis February is the weakest with an index of 85.7 or 85.7 times the average month. February has fewer trading days than most other months and so on a per trading day basis February is 92.1 times the average month with December having an index of 122.6 times the average month on a per day basis. The effect of calendar month is clearly greater than that of the day of the week as shown by a Kruskal--Wallis test on detrended daily time series. This has a H value of 510.9 with a p value of less than 0.001. However, the effect of the day of the week is almost negligible with a coefficient of variation of average daily sales for the weeks of the day, of only 0.62\%.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=6.00in]{Chap5/Figure_5_2.png}
+    \caption{Seasonal index by month (top) and year $\times$ month heat map of net sales (bottom)}
+    \label{fig:5_2}
+\end{figure}
+
+\subsection{Products and categories}
+
+According to Figure 5.3, the main categories within Muffin Top products are Muffin (22.4\%), Pound Cake and Swiss Roll. The highest growth rate in categories was achieved by the Layer Cake category with 67.7\% growth annually. Note however that this growth has been generated in part by the introduction of new gift-boxes to the range in 2021. These therefore form part of overall category growth figures, some of which will derive from organic growth and some from the expansion of the range. The Pareto analysis shown in this chapter assigns 52 products into 27 A-class products that achieve 80\% of total Muffin Top sales. The top 10 products earn 38.5\% of net sales.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=6.00in]{Chap5/Figure_5_3.png}
+    \caption{Share of net sales by category (left) and Pareto curve of products (right)}
+    \label{fig:5_3}
+\end{figure}
+
+\subsection{Regions, channels and customers}
+
+Sales are concentrated in Dhaka with 43.9\% of total net sales generated from the market. Together with Chattogram, Dhaka accounts for 58.3\% of total net sales. Of total sales, General Trade channels account for the highest share of 45.6\% followed by Modern Trade with 25.6\%, Distributors with 22.9\% and E-commerce with 5.9\% of total sales. However, average order sizes vary significantly between routes to market. Whilst a distributor order averages 11.4 units per order, E-commerce orders average only 3.7 units per order. General Trade orders average 5.3 units per order and Modern Trade orders average 6.3 units per order. However, average order values between customer types are near enough to represent that order size is governed by route to market not customer type. (Kruskal--Wallis p = 0.62).
+
+\subsection{Distributions and relationships}
+
+The distributions of Order Quantity and Order Value are strongly right-skewed with skewness values of 3.12 and 4.47, respectively. The majority of orders are for small quantities, with a long tail of large bulk orders. As such, the use of medians, rank-based tests and log transformation of data are justified throughout the analysis. The Spearman correlation matrix for the current data is presented in Figure 5.4. The correlation between Order Value and Order Quantity and Order Value and Price both equal 0.70, or to state it another way, Order Value is influenced by the same factors that influence Quantity and Price. On the other hand, Quantity and Price are essentially unrelated ($\rho$ = 0.025). There is no evidence to suggest that customers purchase fewer packs of more expensive products.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4.02in]{Chap5/Figure_5_4.png}
+    \caption{Spearman correlation matrix of the main numeric variables}
+    \label{fig:5_4}
+\end{figure}
+
+\subsection{Hypothesis tests}
+
+Since we have half a million or so observations for every cell, all the differences between cells for a variable are statistically significant. Hence it is more meaningful to look at the effect sizes to find out which variable explains more variation in the order size for instance. The proportion of variation explained by the channel is the largest ($\varepsilon^2$ = 0.087), followed by that of the region ($\varepsilon^2$ = 0.055). The correlation between the channel and large orders is moderate (Cram\'er's V = 0.252). On the other hand, the depth of discount and order size are completely uncorrelated ($\rho$ = 0.0010, p-value = 0.48). We do not seem to have gotten anything from the discounts that we gave. These cost this company BDT 7.67 million over the period.
+
+\subsection{Summary of exploratory findings}
+
+\begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
+    \item[1.] Overall revenue is increasing by 16.6\% per year. This is largely due to price increase and product mix change and volume increase at 5.0\% on the other hand.
+    \item[2.] Demand is price-inelastic in the observed range of pricing, and there is no significant effect of pricing (discounts) on order size.
+    \item[3.] There is strong seasonality, with December being the highest demand month and February the lowest. There is no difference in demand between weekdays.
+    \item[4.] Concentration of sales and products: Dhaka accounts for 43.9\% of total sales and 38.5\% of total sales come from 10 products out of total 52 products in the dataset.
+    \item[5.] Order size depends on channel and region, not on customer type.
+\end{itemize}
+
+These key findings from the exploratory analysis were all used as a basis for the various models used for the various predictive problems described in the next section.
+
+\section{Predictive modelling results}
+
+Predictive modelling -- What will happen next? This section addresses the four analytical problems raised earlier in this chapter for predictive modelling, in turn: demand forecasting, large-order classification, segmentation and anomaly detection.
+
+\subsection{Monthly demand forecasting}
+
+\subsubsection{Set-up}
+
+There are 52 panels for forecasting of 52 individual products for monthly time-series for 2,912 observations for training (entire data for 2020-2024) and 1,092 for testing (data for January 2025 -- September 2026). For each of the 52 products, every model was predicted for log (1 + units) to avoid largest products dominating the fit, and transformed back to the units for reporting. Seven algorithms in detail were also tuned by randomized search over all expanding-window (rock-paper-scissors) test holds in Chapter 3, for the best values of their hyper-parameters.
+
+\subsubsection{One-step-ahead results}
+
+Table 5.2 presents the one-step-ahead performance of all models against two baseline models, the seasonal-naive and the naive method, in the scenario of a monthly planning cycle using the history up to the immediately preceding month for a prediction for each month. The best machine-learning model, Support Vector Regression, achieves RMSE of 115.2, or WAPE of 11.13\%, and correlation of R\textsuperscript{2} = 0.744. This translates into an RMSE that is 24.4\% below the corresponding value for the seasonal-naive rule of 152.4, and 34.6\% below the corresponding value for the naive method of 176.2.
+
+\begin{table}[H]
+    \centering
+    \caption{Monthly product-demand forecasting: test-set performance (one-step-ahead, Jan 2025--Sep 2026)}
+    \label{tab:5_2}
+    \vspace{2pt}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.2302\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0846\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0860\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0991\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0744\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1138\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1131\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1165\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0823\linewidth-2\tabcolsep\relax}}
+    \hline
+    \textbf{Model} & \textbf{MAE} & \textbf{MSE} & \textbf{RMSE} & \textbf{R}\textbf{\textsuperscript{2}} & \textbf{MAPE \%} & \textbf{WAPE \%} & \textbf{CV RMSE} & \textbf{Fit (s)} \\ \hline
+    Seasonal naive (same month last year) & 120.0 & 23,233 & 152.4 & 0.551 & 15.38 & 14.74 & -- & 0.0 \\
+    Naive (last month) & 139.8 & 31,051 & 176.2 & 0.400 & 18.00 & 17.17 & -- & 0.0 \\
+    Support Vector Regression & 90.6 & 13,271 & 115.2 & 0.744 & 12.26 & 11.13 & 0.2151 & 20.0 \\
+    Linear Regression & 91.3 & 13,861 & 117.7 & 0.732 & 11.48 & 11.21 & 0.1691 & 0.4 \\
+    XGBoost & 93.3 & 14,294 & 119.6 & 0.724 & 12.28 & 11.46 & 0.1917 & 103.3 \\
+    Random Forest & 93.0 & 14,413 & 120.1 & 0.722 & 12.04 & 11.42 & 0.1918 & 142.2 \\
+    Gradient Boosting & 95.7 & 15,113 & 122.9 & 0.708 & 12.51 & 11.76 & 0.1889 & 108.6 \\
+    K-Nearest Neighbors & 97.0 & 15,865 & 126.0 & 0.694 & 12.01 & 11.91 & 0.1951 & 8.4 \\
+    Decision Tree & 103.6 & 17,978 & 134.1 & 0.653 & 13.70 & 12.73 & 0.2077 & 7.2 \\ \hline
+    \end{tabular}
+    \par\vspace{4pt}{\footnotesize\raggedright \textit{Note:} Errors in units per product-month. CV RMSE is the mean validation RMSE on the log scale over the expanding-window folds 2022, 2023 and 2024 used for tuning. Baselines need no fitting\par}
+\end{table}
+
+There are three more points that I find important. Firstly, the differences between the good models are very small. The RMSE values are spread between 115.2 and 134.1, and linear regression on log features even achieves 117.7, slightly less than the tree-based models (random forest average RMSE of test set: 120.1, XGBoost average RMSE of test set: 119.6). In other words, once good features with suitable lag and seasonality have been determined, the rest is more or less log-linear, and hence adding more complexity to the model does not add much value (Makridakis et al., 2018). Figure 5.5 shows that for all models the predicted values follow the actual values very closely. Secondly, a single decision tree (134.1) is clearly the worst learner (high variance). Breiman (2001) already stated that averaging trees in a forest removes most of the weakness of a single tree (high variance). Thirdly, the cross-validation on the training years yields ranking of the models that is very similar to the ranking obtained by testing on the test years. Therefore, cross-validation on the training years is a good indicator for future performance of a model.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=6.00in]{Chap5/Figure_5_5.png}
+    \caption{Test RMSE of all forecasting models (left; best model highlighted, baselines in grey) and actual versus predicted units for the best model (right)}
+    \label{fig:5_5}
+\end{figure}
+
+\subsubsection{Recursive multi-step results}
+
+To make things more challenging, we run the same test but this time we don't have any information for the test periods after we've run the model for the corresponding training periods. In other words, we are only given the training information for December 2024, and we have to make a forecast for all 21 test months. Each of the months' forecasts can then be used as history for the following month, much like an annual budget. Although the results of the best models to date have degraded only a bit, the WAPE of the best model, the Random Forest model, was 11.18\% (R\textsuperscript{2} = 0.736) or better than simply re-running the 2024 pattern. However, as was expected, the errors do compound, and XGBoost, which fit the training data so closely, is the worst model when it comes to recursive multi-step results. This is due to the errors in the model's own results being used as input, and as was mentioned previously, boosted trees are generally worse than the other types of models at such results.
+
+\subsubsection{Company-level forecasting and model reconciliation}
+
+We also forecasted the total of the Product plans, at the Company level, and compared this with the results of fitting the statistical models directly to this total series (Figure 5.6). Note that the Holt--Winters model, fitted with an additive trend and multiplicative seasonality, was found to be the most accurate at this aggregate level with a MAPE of 1.32\%. The sum of the individual Product forecasts from the machine-learning models was also accurate but somewhat less so. The result here is consistent with that found in the literature, i.e. smooth time series at the aggregate level are best forecasted using statistical models whilst the cross-learning in machine learning is of most value at the individual Product (product) level. Hence the two are combined using top-down reconciliation (Athanasopoulos et al., 2009). The Holt--Winters model first sets the Company total and its associated prediction interval. The machine-learning models then distribute this total between products. The Product plans then sum to exactly the Company plan.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.90in]{Chap5/Figure_5_6.png}
+    \caption{Company monthly units: actual values and competing forecasts over the test period}
+    \label{fig:5_6}
+\end{figure}
+
+\subsubsection{What drives the forecasts?}
+
+Figure 5.7: Model Forecaster and feature importance. The forest plot shows the expected forecast value for each model (dotted line is the overall median) with shaded region representing the inter-quartile range. Recent history (i.e. lags and rolling means) are most important, followed by seasonal features. Recent history is most important in the XGBoost SHAP forest plot as well, with December indicator and 12-month lag for seasonal peak. In contrast, price features have little impact, consistent with near-zero price elasticity found in Section 5.1. Model and feature importance thus both confirm our earlier analysis.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=6.00in]{Chap5/Figure_5_7.png}
+    \caption{Permutation importance for the best forecasting model (left) and mean absolute SHAP values for XGBoost (right)}
+    \label{fig:5_7}
+\end{figure}
+
+\subsubsection{Twelve-month outlook}
+
+The models were then re-estimated using all available data up to end of September 2026 to predict the net sales for the twelve months from October 2026 to September 2027 in Figure 5.8. The twelve-month forecast net sales amount to BDT 76.3 million with an 80\% interval of BDT 72.7 million to BDT 79.9 million, recording a growth of 12.1\% over the previous twelve months' sales amount of BDT 68.0 million. The units hand over to a growth of 4.1\% and the December peak will reappear. In the twelve-month forecast Muffin will be the largest category followed by WII and (after some fluctuation) Cake. The forecast data will be used for production, procurement and budgeting purposes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.90in]{Chap5/Figure_5_8.png}
+    \caption{Net sales outlook for October 2026 -- September 2027 with 80\% prediction interval}
+    \label{fig:5_8}
+\end{figure}
+
+\subsection{Large-order classification}
+
+The classifier predicts whether an order of unknown size will be a large order (greater than or equal to 10 units). Large orders comprised 18.0\% of the training orders and 22.5\% of test orders. The models were trained on 370,202 orders (for the years 2020 through 2024) and tested on 129,798 orders (for the years 2025 and 2026). The features used to make these predictions were: channel, region, customer type, category, price, discount, pack size, product age and calendar variables, plus the smoothed target encodings of channel $\times$ region and product.
+
+\begin{table}[H]
+    \centering
+    \caption{Large-order classification ($\geq$10 units): test-set performance, 2025--2026}
+    \label{tab:5_3}
+    \vspace{2pt}
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.1664\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1086\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1078\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0781\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0619\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0898\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0796\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1169\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1118\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0790\linewidth-2\tabcolsep\relax}}
+    \hline
+    \textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Threshold} & \textbf{Lift@10\%} & \textbf{Time (s)} \\ \hline
+    Logistic Regression & 0.661 & 0.357 & 0.628 & 0.455 & 0.712 & 0.418 & 0.62 & 2.35 & 17 \\
+    Support Vector Machine (linear) & 0.629 & 0.341 & 0.698 & 0.458 & 0.711 & 0.417 & 0.31 & 2.34 & 51 \\
+    Gradient Boosting (hist) & 0.709 & 0.387 & 0.502 & 0.437 & 0.711 & 0.418 & 0.23 & 2.34 & 49 \\
+    Random Forest & 0.628 & 0.341 & 0.701 & 0.459 & 0.710 & 0.418 & 0.51 & 2.33 & 254 \\
+    XGBoost & 0.635 & 0.343 & 0.676 & 0.455 & 0.709 & 0.416 & 0.20 & 2.34 & 78 \\
+    Decision Tree & 0.550 & 0.309 & 0.807 & 0.447 & 0.709 & 0.407 & 0.48 & 2.31 & 16 \\
+    K-Nearest Neighbors & 0.634 & 0.333 & 0.624 & 0.434 & 0.684 & 0.396 & 0.20 & 2.28 & 82 \\ \hline
+    \end{tabular}
+    \par\vspace{4pt}{\scriptsize\raggedright \textit{Note:} Positive rate in the test years: 22.5\%; a classifier that always predicts `not large' would reach 77.5\% accuracy, so accuracy alone is misleading. Thresholds maximise F1 on the 2024 validation year. KNN uses a 60,000-row training sample. Lift@10\% is the large-order rate among the 10\% highest-scored orders divided by the overall rate.\par}
+\end{table}
+
+Table 5.3 and Figure 5.9 show clear and very useful information. All methods achieve roughly the same ROC-AUC-values ranging from 0.684 to 0.712 with the best method being Logistic Regression. Note that a model that always predicts ``not large'' would have 77.5\% accuracy but is useless. In contrast, the best tuned models of our comparison recover most large orders (in case of Logistic Regression about 0.628 large orders are recalled) at reasonable precision. Ranking orders by their predicted score, the top 10\% of orders contain large orders 2.35 times more often than on average. The limit of these results is given by the information in the data and not by the chosen algorithm. XGBoost (0.709) does not improve upon the logistic regression and KNN (0.684) is the worst method because distances become less informative with an increasing number of one-hot features.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.90in]{Chap5/Figure_5_9.png}
+    \caption{ROC curves of all classifiers (left) and confusion matrix of the best model (right) for large-order classification}
+    \label{fig:5_9}
+\end{figure}
+
+This is confirmed by the XGBoost gain importance. Sales channel accounts for 68\% of the model's gain followed by region with 16\%. The contribution of product, price, discount and calendar is negligible. Looking at the test data, 48\% of distributor orders were large, whereas only 8\% of E-commerce orders were large. Importantly, the order size is largely random within a channel/\penalty301\relax{}region. However, for a decision-making purpose, a channel/\penalty301\relax{}region-level expectation of large orders is very useful for logistics planning, rather than trying to predict individual orders accurately.
+
+\subsection{Segmentation}
+
+\subsubsection{Product portfolio}
+
+For each product we calculated log revenue, log average price, unit growth (2023-2025), a December seasonality index and a month-to-month volatility index. We decided not to include order size and channel mix in the product description since their values between products do not vary much (Chap. 5.1). K-Means, agglomerative clustering (using Ward's method) and Gaussian-mixture modeling were tested for k = 2\dots{}8, and the results are displayed in Fig. 5.10. Within the practical limits of three to five segments, K-Means with k = 5 clusters yielded the highest silhouette of 0.234, and a corresponding Davies--Bouldin index of 1.307. The resulting 5 segments are listed in Table 5.4, and the resulting 5 segments have been automatically named on the basis of their average characteristics.
+
+\begin{table}[H]
+    \centering
+    \caption{Product portfolio segments (K-Means, k=5)}
+    \label{tab:5_4}
+    \vspace{2pt}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.2000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1370\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1326\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1082\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1335\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1692\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1195\linewidth-2\tabcolsep\relax}}
+    \hline
+    \textbf{Segment} & \textbf{Products} & \textbf{Sales share \%} & \textbf{Avg price} & \textbf{Units/\penalty301\relax{}order} & \textbf{Unit growth \%/\penalty301\relax{}yr} & \textbf{Dec. index} \\ \hline
+    Premium \& gift packs & 13 & 33.3 & 156 & 6.24 & +7.8 & 123 \\
+    Mature slow-growth lines & 13 & 31.9 & 130 & 6.17 & +2.3 & 120 \\
+    Core family packs & 11 & 28.1 & 133 & 6.17 & +4.9 & 134 \\
+    Single-serve value packs & 9 & 4.2 & 23 & 6.22 & +6.0 & 119 \\
+    Niche \& new lines & 6 & 2.5 & 24 & 6.22 & +4.0 & 134 \\ \hline
+    \end{tabular}
+    \par\vspace{4pt}{\small\raggedright \textit{Note:} Growth is the compound annual growth of units between 2023 and 2025. December index = average December units relative to the product's average month (100 = no seasonality).\par}
+\end{table}
+
+\subsubsection{Market segments}
+
+Using 220 different combinations of region, channel and customer type, the clustering method K-Means was applied on the indicators revenue, average order value, units per order, price, discount, growth and gift-pack share. The number of segments was set to 4, with a sufficient separation as indicated by a Silhouette measure of 0.233. Hence, the 220 different market segments consist of core retail trade (General and Modern Trade in larger cities) as well as bulk distribution, small-ticket online shopping and regional cells, whereas a number of emerging high-growth cells are also identified.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=6.00in]{Chap5/Figure_5_10.png}
+    \caption{Silhouette score by number of clusters (left); products (centre) and market cells (right) projected onto the first two principal components}
+    \label{fig:5_10}
+\end{figure}
+
+As noted above, the average silhouette value for this clustering is 0.234 (Ward) / 0.233 (K-Means) indicating that the data points are split into segments that are of weak to moderate structure. In terms of developing strategy for a given set of firms the clusters are useful summaries of the firms, but do not represent sharply separated groups. The level of correspondence between the two methods (K-Means and Ward) is high and they perform better than Gaussian mixtures for these small samples of features.
+
+\subsection{Anomaly detection}
+
+\subsubsection{Daily monitoring}
+
+Daily observations were compared with an expected value -- a 31-day centred rolling median times the appropriate month-of-year seasonal factor. The expected values were converted to log form and the robust z-score, z = 0.6745\,(r$-\tilde{r}$)/\penalty301\relax{}MAD, and Isolation Forest scores for four daily features computed. There were 28 `anomaly' days in total, 4 of which were detected by the robust z-score and 25 by the Isolation Forest method (Figure 5.11). The majority of these days were `bad' in the sense that they were very poor trading days. A single day would be checked for obvious reasons for poor trading such as public holidays, strikes etc. and systems outages etc. and if any were found then they would be removed from the set.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.90in]{Chap5/Figure_5_11.png}
+    \caption{Daily net sales, expected level and detected anomalies}
+    \label{fig:5_11}
+\end{figure}
+
+\subsubsection{Transaction screening}
+
+Without labelled errors, a detector's ability cannot be measured on the real data. Following the approach of the preprocessing scripts, 1,000 realistic errors of four types (250 each) were therefore planted in a copy of the 500,000 orders. The per-product IQR rule on quantity detected only 16.8\% of the planted errors, because three of the four error types do not involve quantity. Simple business rules on price and discount caught 75.0\% with perfect precision but missed every quantity error. The Isolation Forest caught 90.9\% across all four types. Price and discount errors were found completely, and most inflated quantities were found too. The lesson is that rules and machine learning are complementary. Rules are precise for known failure modes, and the Isolation Forest provides broad coverage for unknown ones.
+
+\subsection{Summary of model evaluation}
+
+In this experiment we are choosing models on the basis of the proposal's metrics and business value, not accuracy. Where simple models have equal or greater value than complex ones (as in the case of classification where the performance of the simple logistic regression model was comparable to that of the more complex XGBoost model) then simple, interpretable models are preferred.
+
+\section{Algorithm-level study of nine machine-learning methods}
+
+Section 7.4 of the project proposal listed the following nine algorithms to be considered for the production pipeline: linear regression, logistic regression, decision trees, random forests, gradient boosting, XGBoost, support vector machines, k-nearest neighbors and K-means clustering. Section 5.2 demonstrated their usage within a production-like setting and their interaction with rich feature sets, with randomized hyper-parameter search and comparison to statistics-based benchmark methods. The current section completes the prior study in that the nine mentioned algorithms are studied individually in fully transparent experiments. Each algorithm is trained, its main settings are explained, and it is demonstrated where it fails. Most importantly, though, the added value that each of these methods brings to the business problem at hand is described. These experiments also serve as an independent check to the findings of Section 5.2. The used feature set is much simpler than the ones employed in the production-like pipeline, and all code was rewritten from scratch.
+
+\subsection{Common experimental protocol}
+
+\subsubsection{Three problems}
+
+For ease of comparison, the experiments for all nine algorithms use exactly the same data and the same configuration (in algorithms/\penalty301\relax{}common.py).
+
+\begin{itemize}
+    \item Problem A: Regression of the monthly quantities of individual products. Given are 9 features for each product and month (month, December, product age, average log price, average discount, pack weight, units in the previous month, units in the same month of the previous year, average of the previous three months).
+    \item Problem B -- classification. Use large orders ($\geq$ 10 units) from the order size prediction setting. Use the same 18 order-level features as in the feature engineering step (i.e. calendar, price, pack, history and the smoothed channel $\times$ region). There is a class imbalance in the data with large orders forming 18.1\% of the training orders and 22.6\% of the test orders. Thus, for fair comparison, a fixed random sample of 15,000 orders from the 2020--2024 data and 15,000 from the 2025--2026 data are used for testing all algorithms.
+    \item Problem C -- clustering. One profile for each product (52 products). The following values are used for the periods 2020--2024: average price, units per month on sale, average order size, average discount, share of large orders, share of December sales. There is no target variable for this problem.
+\end{itemize}
+
+\subsubsection{Four-way time split}
+
+For all the supervised problems, the same experimental protocol is followed (as laid out in Figure 5.12). We select settings on the validation data for 2024 after having trained on the data from 2020 through 2023 for each problem. We then refit the chosen settings on all available data for Problem A (2020--2024) and score the test data for the test period of January 2025 through September 2026. The same is done for Problem B (2020--2024) and the scores for the test data (January 2025 through September 2026) are compared against a naive baseline: ``units this month = units last month'' for Problem A and ``always small'' for Problem B.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=6.00in]{Chap5/Figure_5_12.png}
+    \caption{Time-ordered protocol used by every supervised experiment in this section}
+    \label{fig:5_12}
+\end{figure}
+
+\subsubsection{Implementation}
+
+Each of the algorithms above was written in its own script within the folder algorithms/. As described above for the rest of the report, each script was written with small numbered steps that can be run all at once or cell by cell. Each step prints out results and saves a chart to the folder algorithms/\penalty301\relax{}outputs/. The final test scores for all experiments as well as a few key numbers (listed below) are saved to JSON files, and algorithms/\penalty301\relax{}export\_to\_report.py then uses this information to generate the tables and LaTeX macros found in this section. Again, no numbers have been typed manually to include in the report.
+
+\subsection{Linear regression}
+
+Linear regression models the target variable using the inputs in a linear combination, i.e., $\hat{y} = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p$. The Ordinary least squares method is used to determine the best weights, $\beta_0, \dots, \beta_p$, to minimize the sum of the squared errors.
+
+Each coefficient is the change in the target for a one-unit change in an input (on average) holding all other inputs constant (James et al., 2021, Ch. 5; Montgomery et al., 2021, Ch. 3).
+
+Experiment: First, we use last month's units as the one input to the target. The resulting line is $\widehat{\mathrm{units}} = 253.4 + 0.663 \times \mathrm{units}_{t-1}$ (shown on the left in Figure 5.13). As expected for regression to the mean, a very good (or bad) month is followed by a weaker (or stronger) month. This simple model does reduce the test MAE to 127.5 units or 139.8 units on average (for the 25 test cases in total). Then, we add all nine of the input variables to the model, using them all with standardization. The resulting test MAE is 100.8 units on average, or 114.2 units, with an R\textsuperscript{2} value of 0.692. The largest of the standardized coefficients is for units\_roll3\_prev (73.0 units per standardized dev), which therefore is the best single input to use for this problem. The resulting residual plot is shown on the right in Figure 5.13. It is centered around 0. There is no discernible pattern to the errors, which is what we expect for linear regression of this form.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=2.04in]{Chap5/Figure_5_13a.png}\hfill\includegraphics[height=2.04in]{Chap5/Figure_5_13b.png}
+    \caption{Linear regression: the learned line with one input (left); predicted versus actual units and the error distribution on the test period (right)}
+    \label{fig:5_13}
+\end{figure}
+
+Assessment. Although Linear regression is very fast and completely transparent (i.e. easy to explain), its performance approaches that of the ensembles when good lag features are added. Its main problems are (1) it cannot model interactions or thresholds, unless they are added as features, (2) individual feature coefficients are unstable even when the predictions are good, due to correlated input features (i.e., three history features in our case).
+
+\subsection{Logistic regression}
+
+Description. In order to compute the probability of a large order, the linear score $z = \beta_0 + \beta^\top x$ computed by logistic regression is passed through the sigmoid function $\sigma$(z) = (1 + exp(-z))\textasciicircum{}\{-1\}.
+
+We use logistic regression to model the probability of a large order given the set of features. We optimize the weights of the model to maximize the log-likelihood of the classes in the training data (Hosmer et al., 2013). The coefficient for a feature, e.g. x\textsubscript{j}, is equal to the exponentiated coefficient, $e^{\beta_j}$, which is equal to the odds-ratio, and is equal to the factor by which the odds of a large order, given a large order, change with one unit increase in x\textsubscript{j}.
+
+Experiment: With only the channel $\times$ region order size (smoothed) as input to logistic regression, the coefficient for this variable is 0.268. The probability of a large order given an average order size of 5 units for a channel and region is 0.13. For an average order size of 10 units, it is 0.37, and for 15 units it is 0.69. With all 18 features (input variables) included in the model, and with all input variables standardized, and with the class weights balanced (i.e. errors on rare classes count more), the largest odds ratio is for channel $\times$ region order size (smoothed) of 2.15 per standard deviation of the input variable. All other odds ratios are approximately 1. The decision threshold was selected using maximum F1 measure on the 2024 data of 0.50. On the test data, the model has ROC-AUC measure of 0.718, recall measure of 0.765, and precision measure of 0.328. The simple baseline model that always answers ``small'' gets an accuracy measure of 77.4\%, and finds zero large orders. Thus accuracy is not sufficient for imbalanced classes, and also would hide the fact that the model found zero large orders.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=1.92in]{Chap5/Figure_5_14a.png}\hfill\includegraphics[height=1.92in]{Chap5/Figure_5_14b.png}
+    \caption{Logistic regression: the sigmoid link (left); confusion matrix and ROC curve on the test period (right)}
+    \label{fig:5_14}
+\end{figure}
+
+Assessment. For the purpose of classification of management relevant instances logistic regression yields to very meaningful probabilities which even a non-sophisticated manager can very well understand (double the odds of this channel). The signal in this study is virtually of one main effect only. Within the scope of assessment of a regression also this classifier is the best.
+
+\subsection{Decision tree}
+
+In decision trees data is split recursively by asking simple questions for single features. CART chooses the question best to decrease impurity for that node. For classification the Gini impurity of a node with class shares p\textsubscript{k} is defined as $G = 1 - \sum_k p_k^2$, reaching 0 for a pure node. For regression the variance (squared error) of a node is used. Each leaf then predicts the mean value of the rows that were used for this leaf.
+
+The tree of depth 2 already looks like a business rule: ``if the channel and region average quantity usually orders more than about 6 units then expect a large order''. I tuned the depth parameter on the data for the year 2024 in the top part of Figure 5.15. Increasing the depth of a tree on the data it was learned on leads to an increasing ROC-AUC score while the score on held-out data of the same year first peaks and then decreases. This is overfitting, and the best number of depth levels in this case is 3, leading to a test ROC-AUC score of 0.712. The feature with the biggest impact in this tree is channel\_region\_avg\_qty, accounting for 96\% of the total impurity reduction in this tree. As a supervised regressor for problem A the best tree of depth 5 has an MAE of 108.0 units, i.e. better than the baseline but by far the worst of the supervised regressors.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4.44in]{Chap5/Figure_5_15a.png}
+    \\[4pt]
+    \includegraphics[width=6.00in]{Chap5/Figure_5_15b.png}
+    \caption{Decision tree: tuning the depth on 2024 (top); the top levels of the final tree (bottom)}
+    \label{fig:5_15}
+\end{figure}
+
+Assessment. While Trees are the most explainable of non-linear models, they require no scaling, but exhibit high variance, meaning a small change in input data can result in a very different tree. The following two ensemble methods were developed to combat these weaknesses of single Trees.
+
+\subsection{Random Forest}
+
+Random Forest. Random forests consist of B trees, where each tree is grown on a bootstrap copy of the rows and every split on a random subset of features of the input (Besimar, 2001). The variance of a single tree is $\sigma^2$, the trees have a correlation of $\rho$ and the variance of their average is therefore
+
+\[
+\operatorname{Var}\Bigl(\tfrac{1}{B}\textstyle\sum_{b=1}^{B} T_b\Bigr) = \rho\,\sigma^2 + \frac{1-\rho}{B}\,\sigma^2 ,
+\]
+
+\noindent so that the variance of their average is lowered as the second term is canceled out, and that the correlation $\rho$ between trees is lowered by the random selection of features (Hastie et al., 2009).
+
+Experiment: I created a full-depth tree and tested its performance on the validation set for the problem of forecasting the quantity of 2024 units. The average error of the tree was 137.1 units. A single tree in a forest of trees performed similarly with an average error of 125.7 units. Then I measured error as I added trees to the forest, stopping at 300 trees. Interestingly, error decreased rapidly to 97.1 units by the time I added 100 trees to the forest, and continued to decrease down to 97.6 units on the test data set (R\textsuperscript{2} = 0.696) for the 300 tree forest, but never increased. Each tree was trained on about 2/\penalty301\relax{}3 of the rows and thus there was a lot of free out-of-bag data, and using the trees that did not include a row to make a prediction for that row gave an R\textsuperscript{2} of 0.670 on the validation set. Permutation importance showed that the error increased most by shuffling the units\_roll3\_prev feature with an increase in error of 53.0 units. Each individual tree also results in a range of values for a prediction, that can be very useful for determining a proper safety stock amount. As a classifier the forest resulted in ROC-AUC of 0.712.
+
+\subsection{Gradient boosting}
+
+The basic idea behind boosting trees in sequence. First, a constant, F\textsubscript{0}, is provided. Then, each subsequent tree h\textsubscript{m} is fitted to the negative gradient of the loss function used. For the squared error loss of the residues, this simply equals the residues of the current model. where $\nu$ is the learning rate of the boosting method (Friedman, 2001). the model in the end,
+
+\[
+F_m(\mathbf x) = F_{m-1}(\mathbf x) + \nu\, h_m(\mathbf x), \qquad h_m \approx \arg\min_h \textstyle\sum_i \bigl(y_i - F_{m-1}(\mathbf x_i) - h(\mathbf x_i)\bigr)^2 .
+\]
+
+\textbf{Experiment. }
+
+First, we create boosting by hand in 6 lines of code (i.e. starting from mean value of the targets) -- the training MAE drops from 149.7 to 85.5 on test set after 5 trees of depth 3 are added. Then the library implementation of the method is tuned by the learning rate and the number of trees on the staged prediction to data of year 2024. With high learning rate the error reaches its minimum value quickly, but then it starts to overfit. On the other hand, low learning rate needs a lot of trees but deteriorates slowly. In the end we chose a medium value of the learning rate, equal to 0.3, and the number of trees equal to 36, which gave the test MAE of 102.6 and R\textsuperscript{2} of 0.663. The most important feature in this case was units\_lag\_12. Because the classifier version of the algorithm has no class-weight option, we lowered the decision threshold of the class of the classifier to the training share of large orders, and the ROC-AUC of the resulting classifier was 0.693.
+
+\subsection{XGBoost}
+
+XGBoost. Principle: XGBoost is a regularised, second-order implementation of gradient boosting (Chen and Guestrin, 2016) to minimise the following objective at step m.
+
+\[
+\mathcal L^{(m)} = \sum_i \ell\bigl(y_i, \hat y_i^{(m-1)} + f_m(\mathbf x_i)\bigr) + \Omega(f_m), \qquad \Omega(f) = \gamma T + \tfrac12 \lambda \lVert \mathbf w\rVert^2 ,
+\]
+
+\noindent where T is the number of leaves and w the leaf values. This term $\Omega$ penalty discourages a tree to be too complex. Row and column sub-sampling and early stopping as in random forest are also implemented. In early stopping, training is stopped when the score of validation data stops improving.
+
+For the second problem, B, we set the weight of the rare class to the inverse ratio of the number of small to large orders, i.e., 1/\penalty301\relax{}4.52. We monitored early stopping on validation data 2024 and found that the best ROC-AUC was achieved after 16 trees at 0.704. The training curve keeps on rising after that point, typical for overfitting. We then re-run XGBoost with 16 trees and the model achieved test ROC-AUC of 0.717 and F1 of 0.469. The Gain importance showed that 51\% of the gain was attributed to the channel $\times$ region interaction feature. The early stopping for problem A chose 313 trees and the related regressor got test MAE of 96.9 and R\textsuperscript{2} of 0.699.
+
+\subsection{Support vector machine}
+
+A Support Vector Machine (SVM) is a type of classifier which aims to create the largest possible margin between two classes. The soft-margin formulation allows some points to be on the wrong side of the margin, but this is controlled by the parameter C (Cortes and Vapnik, 1995).
+
+\[
+\min_{\mathbf w, b, \boldsymbol\xi}\ \tfrac12 \lVert\mathbf w\rVert^2 + C\sum_i \xi_i \quad\text{s.t.}\quad y_i(\mathbf w^\top\phi(\mathbf x_i) + b) \geq 1 - \xi_i,\ \ \xi_i \geq 0 .
+\]
+
+Kernel trick. The support vector machine uses the kernel trick to compute inner products between input data features. A common choice of kernel is the radial basis function (RBF) kernel K(x,x$'$) = exp($-\gamma\lVert x-x'\rVert^2$) for some constant $\gamma$ (Sch\"olkopf and Smola, 2002). As with the previous methods, the number of support vectors left in the solution gives a measure of how complex the boundary curve has been found to be. For support vector regression (SVR), an $\varepsilon$-insensitive tube is added around the regression function.
+
+\textbf{Experiment. }
+
+Because the SVM works with distances, feature scaling is important. Without it, the validation ROC-AUC was 0.520 or even worse than guessing. With standardization the validation ROC-AUC was 0.666. A linear kernel (0.681) performed better than the default RBF kernel (0.666). The very small grid used for parameter selection then found C = 0.1 and $\gamma$ = 0.01 for the best validation ROC-AUC of 0.697. It appears that a wide, smooth margin is the best for problem B. Therefore, the model was trained on all 8,000 orders (because training time increases approximately with the square of the number of rows) and it reached a test ROC-AUC of 0.712. Interestingly the SVM kept 6,557 training rows as support vectors. For problem A the SVR (with a linear kernel) is even better and reaches an MAE of 99.8 units or R\textsuperscript{2} of 0.698 on the test data.
+
+\subsection{k-nearest neighbors}
+
+KNN (k-nearest neighbors): KNN stores the training data. It predicts for a new case by averaging or by majority vote of the k closest neighbors N\textsubscript{k}(x) in feature space (Cover and Hart, 1967).
+
+\[
+\hat y(\mathbf x) = \frac{1}{k}\sum_{i \in N_k(\mathbf x)} y_i .
+\]
+
+There is no training step in the traditional sense. Every prediction is in fact a distance calculation to all the stored rows.
+
+\textbf{Experiment: }
+
+The need for scaling is similar to that for the SVM. Without scaling, the validation ROC-AUC is 0.502, with the largest component of the distance coming from the units\_lag\_1 feature, with values in the thousands. With scaling, the ROC-AUC increases to 0.617. In contrast to the SVM, where choosing the best kernel and parameters between kernels involved a trade-off between bias and variance, for KNN, the trade-off between bias and variance is directly shown in the validation scores. When the outcome of a single order is mostly noise, then averaging over all k neighbors for the distance-weighted weighted case helps to improve the scores. The test ROC-AUC scores for these experiments are shown as well as an example of what a neighbor for a single order looks like for problem A with the setting of k = 20 distance-weighted nearest neighbors giving an MAE of 102.6 units.
+
+\subsection{K-means clustering}
+
+Principle. K-means clustering is an unsupervised method. It creates n clusters where every observation in a cluster is as similar as possible to the corresponding center $\mu_j$ of the respective cluster. MacQueen (1967)
+
+\[
+\min_{C_1,\dots,C_K} \sum_{j=1}^{K}\ \sum_{\mathbf x_i \in C_j} \lVert \mathbf x_i - \boldsymbol\mu_j\rVert^2 .
+\]
+
+\noindent showed that the best way to measure similarity is by minimizing the within-cluster sum of squares. Lloyd's algorithm is repeatedly performing two steps until the algorithm does no longer change anything: assigning each observation to the closest cluster center, and moving each cluster center to the mean of all observations that have been assigned to the respective cluster in the previous step. The outcome of the algorithm heavily depends on the initial choice of the cluster centers; therefore the algorithm is run multiple times and the best result is chosen.
+
+\textbf{Experiment:} In the experiment above we first manually implemented the Lloyd algorithm for K = 3 clusters. The algorithm converged in 7 iterations, with the within-cluster sum of squares decreasing with each iteration. Next, we applied an elbow test and checked the silhouette coefficients for the various values of K (Rousseeuw, 1987; Kaufman and Rousseeuw, 1990). For K = 2, the silhouette coefficient equals 0.54 (on a scale from -1 to +1), which indicates clear structure between the clusters. All 4 bread and breakfast products are in the small cluster of this setup. They are products that are sold in fewer units per month, in larger order quantities and with a higher share of large orders than the cakes. For K $\geq$ 3 the silhouette coefficient decreases to about 0.21, indicating that the cakes do not form clear sub-groups when viewing the products from the six considered features. The structure present in these features is therefore quite different from the structure detected in Section 5.2, where a different set of features (i.e. revenue, growth, seasonality, volatility) was used to stimulate a practical number of segments (i.e. 3 to 5). The fitted model can then be used to map out new products in terms of their expected profile, and thus treated similar to like products that are currently on the market.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=1.91in]{Chap5/Figure_5_16a.png}\hfill\includegraphics[height=1.91in]{Chap5/Figure_5_16b.png}
+    \caption{\textit{K}-means: elbow and silhouette for \textit{K} = 2,\dots{},8 (left); products and cluster centres on the first two principal components (right)}
+    \label{fig:5_16}
+\end{figure}
+
+\subsection{Comparative results}
+
+All algorithms did better than the naive baselines for Problem A. The best was XGBoost with an MAE of 96.9 (down 31\% from the naive average of 139.8). There was only a few \% difference between the best set of regressions and the rest, so the exact ranking is not reliable. Linear regression using the same set of lag features performed almost as well as the ensembles on average (MAE of 100.8 vs 99.2). Only a single decision tree (MAE of 108.0) was significantly worse than the rest. All algorithms for Problem B scored within a very narrow band for ROC-AUC of 0.690 (KNN) to 0.718 (Logistic Regression). The only variable of interest here is where an algorithm chooses to tradeoff between precision and recall, which is a business decision made by setting a threshold.
+
+These results align with Section 5.2 which explored the problem with a different set of features and a different tuning approach. In both cases (i) all machine learning models out-perform the naive baselines, (ii) the leading models vary by only a few percent; hence the models are not ranking in exactly the same order, (iii) good lag features enable linear models to compete against complex models for the top spots, and (iv) it appears that the data is merely not informing models of large-order to score higher than a ROC-AUC of about 0.7. That two different implementations of a study explore the same conclusions is triangulation which can be used to increase confidence in findings (Shadish et al., 2002; Kuhn and Johnson, 2019).
+
+\subsection{Lessons for practitioners}
+
+\begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
+    \item[1.] Start simple. Set a baseline of a naive rule and a simple linear model. On this data the naive rule and simple linear model performed to within a few percent of the best ensemble model, at a tiny fraction of the computational cost and fully explainable.
+    \item[2.] Use the validation data for tuning and choose all hyperparameters on the data of the year 2024. The resulting test score then is an honest estimate for future data.
+    \item[3.] Scaling for distance-based methods. The performance of SVM and KNN dropped dramatically to near-random performance without any scaling, whereas tree-based methods do not require any scaling.
+    \item[4.] Watch the difference between training and validation performance. As for the above models, deep trees, k = 1 neighbors and a boosting model without early stopping all fit the training data perfectly but generalize very poorly.
+    \item[5.] Choose the relevant business metrics to evaluate your model. If you have an imbalanced dataset then simple accuracy will result in a `bad' model being ranked highly. Use ROC-AUC score, recall, precision and even set a threshold to get results relevant to your business case (Kelleher et al., 2020; G\'eron, 2022).
+    \item[6.] As all algorithms were performing equally well on this problem, the limit of this method for better large-order prediction is the data itself. More information (such as customer history) would be needed to improve the method further (Kelleher et al., 2020; G\'eron, 2022).
+\end{itemize}
+
+\section{Decision-support insights}
+
+The final layer is used to create a recommendation based on output from the metric files, filling out sentences found in module insights.py. This layer creates all the insight for the current dataset and keeps them up to date as more data are processed. None of the insights have to be manually typed as new data are added to the dataset.
+
+\begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
+    \item[1.] Growth (What happened). Net sales grew from 2020 to 2025 at 16.6\% per annum while units grew only 5.0\% per annum on average. Growth of 11.3 percentage points per annum on average came from higher prices and mix while growth of 5.0\% per annum came from volume growth. Recommendation: Track volume growth as a separate KPI. Growth of this nature is not sustainable in the long term as it is based on price-led growth.
+    \item[2.] Pricing (Why it happened). Demand price elasticity after controlling for product, year and season was +0.09 (95\% CI -0.28 to +0.46) and hence not significantly different from zero. The correlation between the discount applied and the order size of the trading partner was none. Thus the current discount budget of approximately BDT 7.7m over the analyzed period does not seem to generate any additional volume.
+    \item[3.] Seasonality (What happened). The December month gets the highest index value of 125 whereas the average month value is 100. Thus December is the peak trading month and February is the weakest month with an index value of 86. Since the Kruskal-Wallis test H-value is greater than the p-value (H = 34.273 while p \textless{} 0.001), there is a statistically strong effect of seasonality on sales. Thus stock and distributor capacity needs to be built up by October. Promotions and maintenance activities need to be planned and executed in February.
+    \item[4.] Portfolio (What happened). Muffin is the largest category, accounting for 22.4\% of sales. The top 10 products of 52 accounted for 38.5\% of the total sales and the 'A' class of 27 products accounted for 80\% of sales. Protect the A-class products and investigate the possibility of rationalizing or repositioning the C-class products.
+    \item[5.] Portfolio (Segmentation). The data can be grouped into 5 clusters of products. The class 'Premium \& gift packs' is growing fastest with a growth of +7.8\% (in units) and a share of 33.3\% in sales. The same class should receive most of the shelf space and marketing efforts.
+    \item[6.] Market (What happened). The Dhaka market alone accounts for 43.9\% of sales taking into account Dhaka and Chattogram combined sales the figure rises to 58.3\% and General Trade accounts for the largest share of sales at 45.6\% while E-commerce accounts for only 5.9\% of total sales. Thus the company needs to reduce concentration risk by developing secondary cities and scaling up E-commerce from its current small base of sales.
+    \item[7.] Market (Segmentation). The 'Emerging high-growth cells' segment consists of 19 region-channel-customer cells and has the highest growth rate of +33.2\% year over year. This would be the 4th market segment and the area to focus the field-sales and the digital marketing effort for this company. Recommendation: Allocate field-sales and the digital marketing effort for this company to the emerging high-growth cells.
+    \item[8.] Orders (Prediction). Whether an order will be large ($\geq$ 10 units) to also be moderately predictable (best ROC-AUC of 0.712 was achieved with a simple Logistic Regression model). Channel is by far the strongest driver of large orders with 48\% of the distributor generated orders being large while only 8\% of online orders are. Use the large-order score generated by this model for delivery-vehicle and stock allocation mainly at channel level.
+    \item[9.] Forecast (What will happen). The SVR model's weighted error for predicting demand for next month's products was 11.1\% while the error of the best seasonal-naive rule for this task was 24\% lower than that of the said rule. Hence, the forecasted net sales of this company for the period 2026-10 to 2027-09 will be of the amount of BDT 76.3 million (+12.1\% over the average of the past 12 months). The interval of the forecasted amounts for the same period of time is of BDT 72.7m -- BDT 79.9m. Recommendation: Utilize the product-level demand forecast for determining the monthly production plan while utilizing the interval around said forecast for determining the appropriate amount of safety stock to hold.
+    \item[10.] Risk (Anomalies). This looks at the history of trading days and found that 28 of 2,465 days were unusual in some way. A simple set of rules that are combined with an Isolation Forest in a controlled test found 91\% of 1,000 planted data errors. Recommend that anomaly detection is run daily and that unusual days and orders are investigated before end of month reporting for such days.
+\end{itemize}
+
+The insights are all categorized (by area and by question) and supplied with action items for the management. The insights are presented as a dashboard for decision-support and not for mere reporting.
+
+\section{System evaluation}
+
+The criteria in Proposal 5 for evaluation of the developed system for prediction of order quantity were: predictive performance, usability, analytical utility, visualisation quality, and processing efficiency.
+
+A formal usability study with managers was beyond the time available. It is recommended as future work: a short task-based test with a System Usability Scale questionnaire (Brooke, 1996) would complete the evaluation.
+
+\section{Hypothesis testing results}
+
+Table 5.5 summarizes the results of the seven hypotheses in Section 1.6 to test the 7 alternative hypotheses. Four of the seven alternative hypotheses are supported by the data and three are not. Thus, the results of the three unsupported hypotheses are particularly interesting for management since they contradict three common beliefs, i.e. customer type affects order size, discounts affect volume, and higher prices reduce demand.
+
+\begin{table}[H]
+    \centering
+    \caption{Decisions on the research hypotheses}
+    \label{tab:5_5}
+    \vspace{2pt}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.0842\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.6063\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1284\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1812\linewidth-2\tabcolsep\relax}}
+    \hline
+    \textbf{Hyp.} & \textbf{Evidence} & \textbf{Effect} & \textbf{Decision} \\ \hline
+    H1 & Order size differs by channel; \textit{p} \textless{} 0.001 & \textit{$\varepsilon$}\textsuperscript{2} = 0.087 & Supported \\
+    H2 & No difference by customer type; \textit{p} = 0.62 & \textit{$\varepsilon$}\textsuperscript{2} $\approx$ 0 & Not supported \\
+    H3 & Discount and order size uncorrelated; \textit{$\rho$} = 0.0010, \textit{p} = 0.48 & \textit{$\rho$}\textsuperscript{2} $\approx$ 0 & Not supported \\
+    H4 & Detrended daily sales differ by month; \textit{H} = 510.9, \textit{p} \textless{} 0.001 & large & Supported \\
+    H5 & Elasticity 0.09, 95\% CI [-0.28, 0.46], \textit{p} = 0.62 & near zero & Not supported\textsuperscript{a} \\
+    H6 & ML error 24.4\% below seasonal naive (WAPE 11.13\% vs 14.74\%) & 24.4\% & Supported \\
+    H7 & Large orders associated with channel; \textit{p} \textless{} 0.001 & \textit{V} = 0.252 & Supported \\ \hline
+    \end{tabular}
+    \par\vspace{4pt}{\small\raggedright \textsuperscript{a}Demand is price-\textit{inelastic} in the observed price range: the elasticity is not distinguishable from zero.\par}
+\end{table}
+
+The lack of support for H5 is consistent with the price-led growth seen in Section~5.1: prices rose by about 11.2\% a year without a measurable loss of volume.
+
+\section{Discussion: answers to the research questions}
+
+The improvements for business decisions by using data analytics can be classified into three categories of analytics. On the level of description, the manual work of consolidation of data in spreadsheets is replaced by valid and reconciled KPIs by just one command. On the level of diagnosis, the simple reports are not able to reveal relations as data analytics does. As regards growth, it is mainly price- and mix-led. As regards volume by discounts, there is no association with larger orders. Regarding Order Size by Segmentation, it is the channel and not the customer type. On the level of prediction, there are product-level forecasts with statements of uncertainty. The changes are decisions on discount budgets, on sales-force, on production as well as on capacity of logistics.
+
+\textbf{RQ2:} Which data pre-processing methods are most effective? The three most effective data pre-processing methods for the framework built within this research are: (1) accounting identities used to fill missing observations in order to return to exact values; (2) a group-wise robust detection of outliers, defined via a per-product IQR on log scales in order to deal with the degree of skew found in each product's data and on different scales; (3) robust, leakage-safe feature engineering, in which all historical features are first shifted before the rolling feature windows are defined and in which all learned parameters are in turn fit on the training data only. In this research robust methods generally out-performed normal-theory methods because of the highly skewed nature of most of the data from the business departments.
+
+\textbf{RQ3:} Which algorithm is best? This question received few answers, all of them reporting small margins between the top algorithms for the different problem types. The best performing algorithm for one month ahead forecasts of product level time series data was Support Vector Regression followed by Random Forest in multi-step forecasts. The classical Holt--Winters model was the best algorithm for company level time series. Also, for classification the results were good and comparable to the tree-based models: logistic regression performed as well as the forest and the boosting models. The findings agree with the general ranking provided in Makridakis et al. (2018). In practical applications the best features, a solid validation setup and benchmarking against a set of alternative algorithms matter more than the choice of the single algorithm. The algorithm-level evaluation in Section 5.3 showed that even a simple feature set (independent code) leads to the same ranking of the leading models: XGBoost has the lowest MAE of 96.9 units (MAE of 100.8 units for linear regression and 97.6 units for random forest), followed by the seven classifiers which reach a ROC-AUC of 0.690 to 0.718. Such a combined approach of statistical totals and machine-learned product mixes is most useful in applications.
+
+\textbf{RQ4:} What kinds of patterns exist in the historical data of this particular business? Data from history provides strong evidence of a year-end seasonality peaking in December with steady but price-driven growth which is demand-inelastic. There are marked geographical and a portfolio concentration with Dhaka and Chattogram regions and about 10 products constituting a large proportion of overall revenue. Also observed were large differences in average order size between channels, no volume impact of discounts, and no impacts of weekday. As such, application of segmentation provides two types of views, that of a portfolio and that of a market (core retail, vs. bulk distribution etc. including online stores and regional Emerging High Growth markets, i.e. premium \& gift packs, core family packs, single-serves of value \& niche lines).
+
+\textbf{RQ5:} How well can we predict the future? As illustrated in the figures below, in general, the monthly demand per product can be forecast with a weighted error of about 11.13\% one month ahead and 11.18\% up to 21 months ahead. In terms of the company-level monthly units, an error of about 1.32\% was found. For the classification problem of whether an individual order will be large, ROC-AUC of 0.712 was found. Note that these limits are imposed by the available information and thus the framework cannot perform better than this.
+
+\textbf{RQ6:} Presentation of results to managers. This question has been addressed through an interactive dashboard (created with Tableau Online and drafted out on free platforms) that addresses the manager's questions (those elaborated upon in Section 3) through global filters, KPI cards, simple sorted charts and expressions, and flagged values of uncertain forecasts shown with quantified measures of uncertainty. Results have been published on free platforms (summary website and dashboard). Results have been made continuously deployable (i.e. no action required by the manager) on free platforms and are viewable from every page, with every page having its own unique address. This has all been made possible and all has been completed and is now live.
+
+\textbf{RQ7:} What is the added value of predictive analytics over historical analysis? The historical analysis would have repeated the same pattern over time, i.e. the seasonal-naive method's error would have decreased by 24.4\% through the use of predictive analytics. The error of volume in product-months, left to reproduce based on the historical development would have been 14.74\%, whereas the error of the framework for predictive analytics is 11.13\%. Not only the error but also the information on the needed safety stock is new and cannot be derived from historical analysis.
+
+\section{Comparison with the literature}
+
+While most of our findings were supported by the literature, two findings provided additional insights into a specific market -- the packaged-cake market in Bangladesh.
+
+\section{Chapter summary}
+
+Price-led growth, high level of seasonality and sales concentrated in few products. No impact from offering discounts. In terms of demand forecasting for products and company units as a whole, using WAPE we reached 11.13\% whilst using Holt--Winters we reached a MAPE of 1.32\%. Algorithm-level study achieved same results and so 4 out of 7 hypotheses were supported and all research questions answered.

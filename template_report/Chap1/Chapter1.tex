@@ -1,0 +1,93 @@
+\chapter{Introduction}
+\label{chap:1}
+
+This chapter outlines the business context for the study and presents the motivations behind the work, states the problems that need to be solved, outlines the aim of the study and the objectives to be achieved. In addition, the chapter states the research questions that need to be answered and the hypotheses which are tested in the study. The chapter also outlines the scope of the study and the study's contributions. Finally, the chapter provides an outline for the six chapters of the report.
+
+\section{Context of the study}
+
+As Hyndman and Athanasopoulos (2021) pointed out that FMCG companies have to make thousands of decisions daily. The number of each decision is small but the total value of all these decisions determines the total profitability of the company. As the shelf life of most of bakery products is very short, over producing them would result in wastes very quickly and under producing them would result in empty shelves in the stores soon. Therefore knowing in advance how much a product would be sold in future is of high value to be ready to take right actions in advance.
+
+Dan Cake is a packaged-cake product from a well-known fast-moving consumer goods (FMCG) company in Bangladesh. They sell single-serve muffins, and layer cake slices, pound cakes, Swiss rolls, cookies, and even premium products packaged as gift items that are sold in general trade stores (retail stores located near consumers' homes), modern trade stores (supermarkets), through distributors and also online through e-commerce portals. The data for this research work consists of 500,000+ transaction records covering a period from January 2020 to September 2026. Given the nature of this data, it is too large and complex for spreadsheet analysis. However, the same data can be completely analyzed using open-source software within a laptop. This makes a perfect test case to develop and present a framework for intelligent data analysis for businesses.
+
+\section{Motivation}
+
+There are three things that have motivated me to carry out this study. Firstly, the role that analytics can play as a source of competitive advantage (Davenport and Harris, 2007; Provost and Fawcett, 2013). Many organizations are beginning to realize that data and models can provide a better basis for making decisions than traditional methods such as experience and intuition. Secondly, the increasing range of tools that are available for analytics, which enable anyone to build and use analytical models. These tools are no longer the reserve of large organizations and include a number of open-source libraries for data manipulation and machine learning (McKinney, 2022; Pedregosa et al., 2011) as well as free cloud-based platforms. Finally, I have been motivated by the warning in the literature that many studies carry out using predictive models report overly optimistic results, through information leakage, using random validation sets or the lack of a suitable benchmark (Kaufman et al., 2012; Bergmeir and Ben\'{\i}tez, 2012).
+
+\section{Problem statement}
+
+Most organizations rely on manual spreadsheets for their routine reporting. These historical reports generally only satisfy the first question that management wants to answer: what happened. It is rare that organizations provide any explanation of why something happened and even rarer that they provide a forecast of what is expected to happen in the future. For this reason, the typical organizational environment is one in which the manager can only plan after an event has occurred (i.e. he or she is always late to plan). These historical reports do little more than to reveal a flood of details hidden in the data.
+
+\begin{itemize}
+    \item large datasets are difficult to analyse manually, and manual work is slow and error-prone;
+    \item historical reports do not provide forecasts, so planning is reactive;
+    \item important patterns, relationships and anomalies remain hidden in the detail;
+    \item managers lack an integrated, up-to-date view of key performance indicators (KPIs).
+\end{itemize}
+
+Therefore, an integrated framework is to be developed to analyze historical information in order to predict future occurrences and provide decision making support in order to provide solutions to current problems and future opportunities.
+
+\section{Aim and objectives}
+
+The aim of this project is to establish an intelligent data analytics and machine learning framework for raw business data that can generate relevant and predictive information to facilitate better decision making.
+
+\begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
+    \item[O1.] Collect the business data from different sources and prepare a suitable data set for analysis.
+    \item[O2.] Develop a reusable preprocessing pipeline that handles missing values, duplicates, inconsistent and even abnormal data.
+    \item[O3.] Perform exploratory data analysis (EDA) and identify trends, relationships and patterns in the analyzed data.
+    \item[O4.] to develop machine-learning models for predictive analytics and to compare several algorithms;
+    \item[O5.] to develop an interactive analytical dashboard;
+    \item[O6.] to generate business-oriented insights and recommendations from the analytical results;
+    \item[O7.] Evaluate the accuracy and the added value of the proposed framework and indicate how its outputs will be used for taking management decisions.
+\end{itemize}
+
+\section{Research questions}
+
+\begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
+    \item[RQ1.] How can data analytics techniques improve business decision-making in a sales context?
+    \item[RQ2.] Which data preprocessing techniques are most effective for preparing business transaction data?
+    \item[RQ3.] Which machine-learning algorithm gives the best predictive performance for the selected problems?
+    \item[RQ4.] What important patterns and relationships can be found in the historical sales data?
+    \item[RQ5.] How accurately can future business outcomes be predicted from historical data?
+    \item[RQ6:] How to present results of analysis in interactive dashboard for managers?
+    \item[RQ7.] To what extent does predictive analytics improve on traditional historical reporting?
+\end{itemize}
+
+Section 5.7 answers each question explicitly.
+
+\section{Research hypotheses}
+
+The same 7 hypotheses are also stated as 7 alternative hypotheses (H$_a$) for the 7 research questions RQ4 and RQ5. In these hypotheses H$_0$ denotes no difference, no association or no improvement. All hypotheses are tested using methods described in Chapter 3. The results of these tests are described in Section 5.6 and decisions are made based on the results.
+
+\begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
+    \item[H1.] The number of units per order differs between sales channels.
+    \item[H2.] The number of units per order differs between customer types.
+    \item[H3.] Deeper discounts are associated with larger orders.
+    \item[H4.] The residuals from the daily sales follow a calendar-month seasonal pattern after the trend has been removed.
+    \item[H5.] The absolute price elasticity of demand for products of Dan Cake is greater than zero.
+    \item[H6.] Machine-learning forecasts are more accurate than the seasonal-naive rule (``same month last year'').
+    \item[H7:] Large orders are associated with sales channels.
+\end{itemize}
+
+\section{Significance of the study}
+
+This study has significance to a company, to practitioners and to research. For a company, by showing how much can be done with existing data to support production, pricing, discount and distribution decisions. For practitioners, it provides a complete and fully reproducible example of how to do applied analytics in a complete and proper way using a simple open-source framework that can be reused in many contexts, pointing out good design choices as leakage-safe features, time-ordered validation, and generated reporting as opposed to others that incur well-known mistakes such as leakage through IDs, hard-coding of time-ordering, and manual reporting (Kaufman et al., 2012; Sculley et al., 2015). For research, it is a fully documented case study from the consumer-goods space in Bangladesh, a region not typically represented in analytics studies, which allows for interesting comparison of classical methods against machine learning methods within a single, fixed, framework (Hyndman and Athanasopoulos, 2021).
+
+\section{Scope}
+
+The main business domain as defined by the proposal for this paper has been studied. That is, the main body of work has concentrated on sales analytics. Within sales analytics four major analytical problems were defined and tackled. These are, (i) demand time-series-forecasting for individual products on a monthly basis, (ii) large order or `monster order' forecasting, (iii) product and market segmentation and (iv) unusual day or transaction (or `anomaly') detection. A complete working prototype for all of the above problems has been created and it is hoped that it shall become a productive part of the system for the company and other similar organizations as well.
+
+\section{Contributions}
+
+The contributions of this work are data engineering, statistics, machine learning and business intelligence combined together in a single reproducible pipeline. More specifically, this work contributes:
+
+\begin{itemize}
+    \item leakage-safe feature design and an appropriate evaluation protocol for the product-level demand-forecasting problem, using time-ordered validation and testing in multi-step forecast setting (i.e. recursively) against appropriate naive baseline(s).
+    \item a comparison of seven regression and seven classification algorithms, plus statistical forecasting models, on a real-scale business dataset;
+    \item an explanation layer that uses price--volume decomposition, fixed-effects elasticity, permutation importance and SHAP values to explain in detail why an insight came to pass and provides support for any resulting metric change.
+    \item An algorithm-level study of the nine algorithms that were listed in the proposal, with a transparent and reproducible experiment for each of the algorithms in production independently verifying the results of the said experiment.
+    \item A functional dashboard hosted on a free platform, and the website for this project hosted on a free platform with continuous deployment for the insight generator as well.
+\end{itemize}
+
+\section{Structure of the report}
+
+The report is organized in 6 chapters plus 2 appendices. The appendices contain reference material that has been used in the corresponding chapters. However, the material in the appendices does not need to be read in order to follow the report.

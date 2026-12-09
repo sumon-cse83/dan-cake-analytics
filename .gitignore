@@ -31,3 +31,16 @@ Project Proposal.docx
 # Word conversion build files (tools/latex_to_word.py)
 report/_word_build/
 report/~$*.docx
+# self-written template edition: LaTeX build files and the local Overleaf upload zip
+template_report/*.aux
+template_report/*.log
+template_report/*.out
+template_report/*.toc
+template_report/*.lof
+template_report/*.lot
+template_report/*.bbl
+template_report/*.blg
+template_report/*.synctex.gz
+template_report/*.fls
+template_report/*.fdb_latexmk
+template_report/Dan_Cake_Report_Overleaf.zip

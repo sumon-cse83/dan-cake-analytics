@@ -1,0 +1,195 @@
+\chapter{Research Methodology}
+\label{chap:3}
+
+This chapter explains the conduct and the choices of this research study. It starts with the research philosophy and the research design and continues with the definition of the analytical problems and the data that was required to solve these problems. It also explains the preprocessing steps, the feature engineering, the evaluation and the statistical methods that were applied in this study. This chapter also describes the tools that were used in this research study, the steps that were taken in order to achieve valid and reliable results and last but not least the ethical considerations of this research study.
+
+\section{Research approach}
+
+The research is conducted as design-science research using a quantitative approach to analyze empirical data within a large dataset of sales transactions. The main output of this research is the analytics framework for the stated business problem of the project. The framework is developed and rigorously evaluated against specific evaluation criteria for the business problem at hand. The research follows the guidelines for design-science research in information systems as proposed by Hevner et al. (2004). In general, the output of design-science research has to address a relevant problem, be evaluated rigorously and also be presented to an audience of researchers as well as to managers of companies. The overall lifecycle of the analysis within this research follows the CRISP-DM-model (Shearer, 2000) which is detailed within the project proposal in ten phases (Figure 3.1).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=6.00in]{Chap3/Figure_3_1.png}
+    \caption{Project lifecycle, adapted from CRISP-DM}
+    \label{fig:3_1}
+\end{figure}
+
+\section{Research philosophy and design}
+
+Research design as described by Saunders et al. (2019) refers to the layers of a `research onion' that start with the underlying research philosophy and move through to the specific methods for data collection and analysis. My choices at each of the layers and the reasons for them are shown in Table 3.1.
+
+\begin{table}[H]
+    \centering
+    \caption{The Research Design Choices -- Reflected through the Layers of Saunders et al. (2019).}
+    \label{tab:3_1}
+    \vspace{2pt}
+    \small
+    \setlength{\tabcolsep}{2pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.1959\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2365\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.5676\linewidth-2\tabcolsep\relax}}
+    \hline
+    \textbf{Layer} & \textbf{Choice} & \textbf{Justification} \\ \hline
+    Philosophy & Positivism with a pragmatic orientation & Sales outcomes are measurable and the hypotheses can be tested objectively; the pragmatic orientation reflects the aim of building a useful artefact \\
+    Approach to theory & Deductive & Analysis of existing theory Data Service transactions included in seminal work (List topline per Layer) lends itself to formulation of hypotheses, H1--H7, that can then be put to test utilizing data. \\
+    Methodological choice & Mono-method quantitative & All evidence is numerical: transactions, metrics and test statistics (Creswell and Creswell, 2018) \\
+    Strategy & Design-science research with a single in-depth case & Develop and evaluate an artefact using data from one company over time (Hevner et al., 2004; Peffers et al., 2007). \\
+    Time horizon & Longitudinal & 81 months of transactions allow trends, seasonality and out-of-time testing \\
+    Data collection & Secondary, archival & A transaction export; no human participants are involved \\
+    Analysis & Descriptive, inferential and predictive & Descriptive statistics, non-parametric tests, econometric and machine-learning models \\ \hline
+    \end{tabular}
+\end{table}
+
+The research study has been conducted within the design science research framework. The activities of problem identification (Chapter 1), the objectives of the solution at hand have been defined (Chapter 1), design and development (Chapter 4), the solution has been demonstrated using the Dan Cake data (Chapter 5), evaluation (Chapter 5) and communication (this report, \url{http://keelpa.blue/keelpa/} and \url{http://keelpa.blue/keelpa/dashboard.html}) of the solution developed in this research study have been conducted. The quantitative analysis within the developed solution has been conducted within the confines of the CRISP-DM lifecycle (Figure 3.1). Thus, the design science research framework is used to describe the overall research study, whilst the CRISP-DM lifecycle is used to describe the quantitative analysis conducted within the developed solution.
+
+\section{Problem definition}
+
+Four analytical problems from the business problems are presented in this section.
+
+\begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
+    \item[1.] Demand forecasting (regression). Here we attempt to forecast on a monthly basis the number of units of each product that will be sold. This shall facilitate the tasks of production and inventory management.
+    \item[2.] Large-order prediction (classification). Decide whether an order to be entered currently is going to be a large order (\textgreater{} 10 units). Support the stocking of products and the allocation of delivery capacity.
+    \item[3.] Segmentation (clustering). The artefact segments in terms of products and market cells (region $\times$ channel $\times$ customer type) and supports a portfolio strategy as well as a sales-force strategy.
+    \item[4.] Anomaly detection. Identifying unusual trading days and suspicious transactions for monitoring and data quality purposes.
+\end{itemize}
+
+\section{Data}
+
+We used a transactional dataset consisting of 500,000 transactions and containing 23 attributes or fields. The information captured in each of the transactions includes product identity, date, product name, product category, pack size of products, year of launch of products, printed Maximum Retail Price or Maximum Price (MRP), listed price of products, market price or average selling price of products, the percentage of discount offered on products, and the net selling price or sales realization after offering discount to customers. Other important fields of information captured in each of the transactions include gross sales or revenues realized from customers, discount offered, net sales or realized amount after allowing for discounts, identity of regions where sales are effected through various channels of distribution and types of customers.
+
+\subsection{Dataset profile and validation}
+
+The above Table 3.2 briefly describes the Study Data and Validation Layer results. Each TRS (Transaction) pertains to 1 of 52 Products categorized into 13 different categories of goods, all are sold in 11 different geographic locations (regional areas) in 4 different channels (General Trade, Modern Trade, Distributor, E-commerce) to 5 different customer types (Retailer, Super Shop, Distributor, Corporate, Online Customer). The five products introduced after 2020 are Lachcha Semai, two types of breads, a Croissant and a Cappuccino Muffin Gift Pack.
+
+\begin{table}[H]
+    \centering
+    \caption{Dataset profile and data-quality validation results}
+    \label{tab:3_2}
+    \vspace{2pt}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.6450\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.3550\linewidth-2\tabcolsep\relax}}
+    \hline
+    \textbf{Check} & \textbf{Result} \\ \hline
+    Rows $\times$ columns & 500,000 $\times$ 23 \\
+    Period covered & January 2020-- September 2026 \\
+    Products / regions / channels / customer types & 52/ 11/ 4/ 5 \\
+    Missing cells (incl. hidden placeholders such as ``NA'', ``-'') & 0 \\
+    Exact duplicate rows / duplicate transaction IDs & 0 / 0 \\
+    Domain-rule violations (quantity, price, discount, value) & 0 \\
+    Gross = quantity $\times$ market price (max. abs. error) & \textless{} 10\textsuperscript{$-$11} BDT \\
+    Net = gross $-$ discount (max. abs. error) & \textless{} 10\textsuperscript{$-$11} BDT \\
+    Year/\penalty301\relax{}month columns consistent with date & 100\% \\
+    Product ID $\rightarrow$ one name, category, pack size & 100\% \\
+    Statistical quantity outliers (flagged, retained) & 1,334 (0.27\%) \\
+    Warehouse reconciliation (SQL total $-$ pandas total) & 0.00 BDT \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Preprocessing pipeline}
+
+This pipeline is written to work with very dirty data. It's actually worked pretty well with the delivered data which has been clean, but this defensive coding is important to check for. The behavior on the dirty data has been tested in two different ways. First, all of the ``hands-on'' practice scripts were run with dirty data and then measured to see how much the pipeline repaired. Also, all of the automated tests in the ``tests/'' directory inject in missing values, duplicates and other ``impossible'' values and then test that the pipeline correctly fixes them up.
+
+\subsection{Data type conversion and validation}
+
+We specify a date format and convert number-type columns. Any such value that cannot be parsed to a number is treated as missing. The characters from text-type columns (excluding hidden placeholder strings) are trimmed. A data quality report of outputs/\penalty301\relax{}metrics/\penalty301\relax{}data\_quality.json is then generated with information on the following types of problems: missing values, duplicate rows and keys, domain-value violations, and accounting identity violations of fields, and calendar fields and product attribute fields alike.
+
+\subsection{Missing-value treatment}
+
+A decision hierarchy was implemented, following Garc\'{\i}a et al. (2015):
+
+\begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
+    \item[1.] derive the value exactly from other columns where an identity exists (for example, quantity = gross/\penalty301\relax{}market price, or year and month from the date);
+    \item[2.] drop the row if an essential identifier (transaction ID, date, product) is missing, because a guess would amount to fabrication;
+    \item[3.] impute numeric gaps with the median of the same product, which is robust to skew;
+    \item[4.] For missing product attributes: impute the mode of this product for this observation. For missing market attributes: flag these as Unknown.
+\end{itemize}
+
+The robustness of the sales value derivation (by the accounting identities for quantity, gross/\penalty301\relax{}market price and sales value) was verified in practice tests with 3\% of cells removed at random. This outperformed simple mean imputation by several units in each order.
+
+\subsection{Duplicate removal}
+
+The removal of exact duplicates is followed by the removal of duplicate keys. For each set of duplicate keys, the most complete record is kept (e.g., the transaction with the most item details). For comparison of IDs, the upper-case trimmed value of the ID is used (e.g., `dc2020000001' is considered a duplicate of `DC2020000001'). Near-duplicates, i.e. records with same date, product, region, channel and quantity but different IDs, are flagged instead of removed. In sales data, such near-duplicates typically represent repeat orders of the same product by the same customer.
+
+\subsection{Outlier detection and treatment}
+
+A z-score is very right skewed. Most products are ordered in quantities of 4 or less, yet a global z-score would flag way too many small orders for some products and way too few large orders for others. Four different approaches for outlier detection were tested in the practice scripts, the IQR method, the z-score method, the MAD-based modified z-score method and a per-product IQR on the log-scaled quantities. The per-product IQR on log-scaled quantities was by far the most balanced method and therefore it was chosen for the preprocessing pipeline.
+
+\[
+\text{flag}_i = \bigl[\, \log(1+q_i) \notin [\,Q_1^{(p)} - 1.5\,\text{IQR}^{(p)},\; Q_3^{(p)} + 1.5\,\text{IQR}^{(p)}\,] \bigr],
+\]
+
+We decide to go with a per-product approach by computing the IQR for the log-scaled values of all orders for a product p. This then yields a sensible threshold $Q_3^{(p)}$ for each product, which in turn allows us to detect too small orders for bulk products (e.g. 1 for product X would be flagged as an outlier, whereas for product Y it would be fine). A quantity below one or a discount above 50\% is treated as an error and blanked and then re-derived as appropriate. All other unusual but possible values are flagged as such and left as is (in the data there are 1,334 such flags, or 0.27\% of all orders, all of them plausible bulk orders for different products).
+
+\subsection{Normalization and encoding}
+
+We're not scaling the data globally but rather within each model's pipeline. To prevent leakage, we fit the scaling on the training data only. First, we log count-like features log (1 + x) in order to stabilize their variance. Then we standardize them in order to improve the performance of scale-sensitive models like linear regression, KNN and SVR. For nominal features (e.g. region, channel, customer type or category) we apply one-hot-encoding. We cyclically encode feature month using sin and cos (sin (2 * $\pi$ * m / 12), cos (2 * $\pi$ * m / 12)). Interactions with high-cardinality (e.g. channel $\times$ region or product) are target-encoded with additive smoothing.
+
+\[
+\tilde\mu_k = \frac{n_k \bar y_k + m\,\bar y}{n_k + m}, \qquad m=50,
+\]
+
+\noindent using training data only. Rare levels are thereby shrunk towards the overall mean.
+
+\subsection{Feature engineering for demand forecasting}
+
+To enable training, testing and even prediction of future values, transactions have been aggregated to form a panel for 52 products * 81 months. To ensure that all features for a given month t are only based on information which is available at the end of month t-1 or even has been planned in advance, the same feature function is used for training, testing as well as for prediction. A simple check to ensure that no leakage of information occurs was also performed for the three-month rolling mean: a correct version which first shifts the values (for month t-1 and t-2) before doing the rolling mean was compared to a ``leaky'' version which includes the current month t. Surprisingly, the leaky version even correlated slightly better with the target than the correct version. Such high correlation values, however, are very tempting and therefore have to be used with care as they can indicate leakage of information.
+
+\section{Evaluation design}
+
+\subsection{Temporal hold-out}
+
+Since time is of the essence for this problem, we train and test supervised models on years 2020--2024 vs. January 2025 -- September 2026, i.e., 21 months in the future. We don't use random train/\penalty301\relax{}test splits since then the model would learn to predict after the events that it is to predict for (Bergmeir and Ben\'{\i}tez, 2012).
+
+\subsection{Hyper-parameter tuning}
+
+Hyper-parameters (e.g. number of trees for Random Forest, number of neighbors for k-Neighbors) were tuned on the training years using an expanding-window validation, i.e. for a given validation year y $\in$ \{2022,2023,2024\} the model was trained and scored on all the months before y. Then the best hyper-parameters as measured by the mean validation score on the training years were used to train the model on all the years from 2020 to 2024 and scored on the test years (January 2025 -- September 2026 for the future years). For classification models a threshold on the predicted probability was also tuned on the training years using an expanding-window validation. The threshold that maximized the F1 measure on the year 2024 was chosen using the model trained on the years 2020--2023.
+
+\subsection{Metrics}
+
+WAPE = (1/\penalty301\relax{}n) * $\sum$((y\textsubscript{i} -- $\hat{y}_i$) / y\textsubscript{i}) * 100 for n product-months y\textsubscript{i} (actual value) and $\hat{y}_i$ (predicted value) of a given product in a given month.
+
+\begin{align*}
+\text{MAE} &= \tfrac{1}{n}\textstyle\sum_i |y_i-\hat y_i|, & \text{RMSE} &= \sqrt{\tfrac{1}{n}\textstyle\sum_i (y_i-\hat y_i)^2}, & R^2 &= 1-\frac{\sum_i (y_i-\hat y_i)^2}{\sum_i (y_i-\bar y)^2},\\
+\text{MAPE} &= \tfrac{100}{n}\textstyle\sum_i \frac{|y_i-\hat y_i|}{\max(y_i,1)}, & \text{WAPE} &= 100\,\frac{\sum_i |y_i-\hat y_i|}{\sum_i y_i}. &&
+\end{align*}
+
+For the regression task WAPE (Weighted Absolute Percentage Error) is the preferred measure to communicate with business users as it weighs each product by its volume. For the classification task accuracy, precision, recall, F1 score, ROC-AUC, PR-AUC and the lift in the top decile are reported. For the clustering task the typical measures for assessing cluster quality such as the silhouette coefficient, Davies--Bouldin index and Calinski--Harabasz index are reported. For the anomaly detection task precision and recall are reported on a copy of the data with planted errors of known type.
+
+\subsection{Benchmarks}
+
+As stated in Makridakis et al. (2018), we compare the performance of all the forecasting models against two naive models: naive (predicting next month to equal the value of the current month) and seasonal naive (predicting next month to equal the same month of the year in the historical data). For company-level models, the Holt--Winters and SARIMA models have been used as a statistical `benchmark'. The majority-class rule is used as a benchmark for the classification tasks.
+
+\section{Statistical analysis}
+
+We used descriptive statistics, the non-parametric Spearman's rank-order correlation coefficient (robust to skewed data) as well as the non-parametric Kruskal--Wallis test and the $\chi^2$ test of independence for comparisons between groups. Given the very large sample size under consideration almost any difference would be statistically significant. Therefore, we also reported the corresponding effect sizes ($\varepsilon^2$, $\rho^2$, Cram\'er's V). We used a fixed-effects log--log regression to estimate the price elasticity of demand (Wooldridge, 2020).
+
+For the same reason non-parametric tests were chosen for the above analyses of order quantity and value. The two variables are strongly right-skewed with skewness values of 3.12 and 4.47 respectively (see Field, 2018, p. 238). Therefore, ANOVA and Pearson correlation are not appropriate for these variables. The Kruskal--Wallis statistic for comparing mean ranks of k groups is given by the formula:
+
+\[
+H = \frac{12}{n(n+1)} \sum_{j=1}^{k} \frac{R_j^2}{n_j} - 3(n+1), \qquad \varepsilon^2 = \frac{H}{(n^2-1)/(n+1)},
+\]
+
+The share of rank variance that can be explained by the grouping is denoted by $\varepsilon^2$. For the above-mentioned test statistics their respective values were determined as follows: R\textsubscript{j} is the sum of the ranks of the kth group with n\textsubscript{j} cases, $\chi^2$ is the Pearson X\textsuperscript{2}-statistic, n is the total sample size, r and c are the number of rows and columns of the contingency table, respectively. We use the conventions of Cohen (1988) for assessing the strength of the relationships found. All tests were conducted at a significance level of $\alpha$ = .05.
+
+\section{Two complementary modelling studies}
+
+To address the two aims of the predictive work, the production study (Section 5.2) and the algorithm-level study (Section 5.3) were each carried out twice. The production study uses the same setup of rich features, randomised hyper-parameter search over all expanding-window folds, the same statistical benchmarks, and forecast reconciliation as used in the production study. The algorithm-level study re-implements the predictive work of the proposal's nine algorithms named in Section 5.3 for each single year using a shared but simpler feature set. It uses a single 2024 validation year only. Each of the algorithms is examined in turn using one transparent script only for each.
+
+\section{Tools and environment}
+
+The implementation is based on Python 3 with the standard libraries for data manipulation, pandas (McKinney, 2022) and NumPy (Walt et al., 2011) for data storage and manipulation, for statistics and for time-series models, such as SciPy (Jones et al., 2001) and statsmodels (Seabold and Perktomian, 2010), for machine learning, scikit-learn (Pedregosa et al., 2011), in particular XGBoost (Chen and Guestrin, 2016) for gradient boosting, for creating figures, such as Matplotlib (Hunter, 2007) and Plotly (constitution, 2015), for storing dimensional data, SQLite ( rowNum, 2009), and for the web interface, Streamlit (Streamlit, 2024). All the Python code for the study has been uploaded to GitHub (github, 2024), the dashboard to Streamlit Community Cloud (Streamlit, 2024) and the website to GitHub Pages (github, 2024). The report has been written in LaTeX (Linux, 2004). All random numbers have been generated using fixed seeds, i.e. always the same number, 42 (Adams, 1979).
+
+\section{Validity and reliability}
+
+As experiments, computational studies also are affected by four main classes of threats to validity (Shadish et al., 2002; Wohlin et al., 2012).
+
+Missing data is another risk for the analysis. As mentioned by Little and Rubin (2019), data can be missing completely at random (MCAR), missing at random (MAR) or missing not at random (MNAR). In order to stay on the safe side only MCAR and MAR can be imputed without bias. Hence, the preprocessing hierarchy first derives values from exact accounting identities and only in a second step statistically imputes values that could not be derived.
+
+\section{Ethical considerations}
+
+The analyzed data do not contain any customer specific data such as names and addresses. Customers are represented by two characteristics: type (e.g. Retailer) and region. All data is used for academic purposes within the scope of this proposal. All model limitations and uncertainties are reported transparently (Section 6.5). All forecasts will be treated with skepticism and not put directly into practice. All public repository data is aggregated and the raw transaction file is kept private.
+
+\section{Chapter summary}
+
+The study presented in this book is a positivist study that follows a quantitative, deductive approach and follows a design-science strategy in which an analytics framework is the major artefact created by the study. A ``defensive'' approach was taken in the validation, cleaning and transformation of the 500,000 or so transactions in the dataset used for the study, and the models developed in the study were tested on a later time period in order to test their performance against a set of ``naive'' or ``Benchmark'' models on a set of business relevant metrics, and statistical hypothesis tests and corresponding measures of effect size were used to test the corresponding study hypotheses. The methodology presented in Chapter 3 of this book is implemented as a working system in Chapter 4 of this book.
