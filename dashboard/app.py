@@ -18,6 +18,11 @@ DATA = Path(__file__).resolve().parents[1] / "data" / "dashboard"
 PALETTE = ["#1F4E79", "#C55A11", "#2E8B57", "#7F3C8D", "#B8860B", "#3A7CA5", "#A23B72", "#5B8E7D", "#8C564B",
            "#4D4D4D", "#D1495B", "#00798C", "#6A4C93"]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+# the final (self-written) project report: served by the project website, and kept in the repo for the download button
+REPORT_URL = "https://sumon-cse83.github.io/dan-cake-analytics/report.pdf"
+REPORT_PDF = Path(__file__).resolve().parents[1] / "template_report" / "thesis.pdf"
+SITE_URL = "https://sumon-cse83.github.io/dan-cake-analytics/"
+REPO_URL = "https://github.com/sumon-cse83/dan-cake-analytics"
 
 st.set_page_config(page_title="Dan Cake Analytics", page_icon="🍰", layout="wide")
 px.defaults.color_discrete_sequence = PALETTE
@@ -40,6 +45,11 @@ def load():
     pq = {p.stem: pd.read_parquet(p) for p in DATA.glob("*.parquet")}
     js = {p.stem: json.loads(p.read_text()) for p in DATA.glob("*.json")}
     return pq, js
+
+
+@st.cache_data
+def report_bytes():
+    return REPORT_PDF.read_bytes()
 
 
 pq, js = load()
@@ -69,6 +79,7 @@ SLUGS = ["overview", "trends", "products", "markets", "forecast", "models", "ano
 start = SLUGS.index(st.query_params.get("page")) if st.query_params.get("page") in SLUGS else 0   # deep links: ?page=forecast
 page = st.sidebar.radio("Navigate", PAGES, index=start)
 st.query_params["page"] = SLUGS[PAGES.index(page)]
+st.sidebar.link_button("📄 Read the project report (PDF)", REPORT_URL, use_container_width=True)
 st.sidebar.divider()
 st.sidebar.subheader("Filters")
 years = sorted(cube.Year.unique())
@@ -380,4 +391,14 @@ else:
       A[label="Raw CSV\\n500k rows"]; B[label="Validation &\\ncleaning"]; C[label="SQLite\\nstar schema"]; D[label="EDA &\\nstatistics"];
       E[label="Feature\\nengineering"]; F[label="ML models\\nregression · classification\\nclustering · anomaly"]; G[label="Evaluation\\n& selection"];
       H[label="Dashboard"]; I[label="Insights &\\nrecommendations"]; A->B->C->D->E->F->G->H->I; }""")
-    st.markdown("Source code, report and documentation: see the project repository README.")
+    st.subheader("Project report")
+    st.markdown("**An Intelligent Data Analytics and Machine Learning Framework for Predictive Business "
+                "Decision-Making** – *A Case Study of 500,000 Sales Transactions of Dan Cake Bangladesh* "
+                "(MSc project report).")
+    b = st.columns(4)
+    b[0].link_button("📄 Read the report (PDF)", REPORT_URL, use_container_width=True)
+    if REPORT_PDF.exists():
+        b[1].download_button("⬇️ Download the report", report_bytes(), "Dan_Cake_MSc_Project_Report.pdf",
+                             "application/pdf", use_container_width=True)
+    b[2].link_button("🌐 Project website", SITE_URL, use_container_width=True)
+    b[3].link_button("💻 Source code", REPO_URL, use_container_width=True)
