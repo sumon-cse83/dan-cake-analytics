@@ -116,17 +116,17 @@ python tools/capture_screenshots.py            # refresh dashboard screenshots
 \section{Free deployment (as carried out)}
 
 \begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
-    \item[1.] A public GitHub repository for this project was created and the necessary files have been pushed to it (\url{https://github.com/sumon-cse83/dan-cake-analytics}). The raw data (in the form of CSV files) as well as the intermediate results have been placed in the .gitignore file. The small amount of data needed for the dashboard has been included.
-    \item[2.] \textbf{Dashboard:} in Streamlit Community Cloud, signed in with GitHub, \textit{Create app} $\rightarrow$ \textit{Deploy a public app from GitHub}; repository \texttt{sumon-cse83/\penalty0\relax{}dan-cake-analytics}, branch \texttt{main}, file \texttt{dashboard/\penalty0\relax{}app.py}, app address \texttt{dan-cake-analytics}. The app is live at \url{https://dan-cake-analytics.streamlit.app}.
-    \item[3.] \textbf{Website:} GitHub Pages was enabled for branch \texttt{main}, folder \texttt{/\penalty0\relax{}docs}. The site is live at \url{https://sumon-cse83.github.io/dan-cake-analytics}.
-    \item[4.] The website was regenerated with the real links (run inside \texttt{src}), then committed and pushed:
+    \item[(i)] A public GitHub repository for this project was created and the necessary files have been pushed to it (\url{https://github.com/sumon-cse83/dan-cake-analytics}). The raw data (in the form of CSV files) as well as the intermediate results have been placed in the .gitignore file. The small amount of data needed for the dashboard has been included.
+    \item[(ii)] \textbf{Dashboard:} in Streamlit Community Cloud, signed in with GitHub, \textit{Create app} $\rightarrow$ \textit{Deploy a public app from GitHub}; repository \texttt{sumon-cse83/\penalty0\relax{}dan-cake-analytics}, branch \texttt{main}, file \texttt{dashboard/\penalty0\relax{}app.py}, app address \texttt{dan-cake-analytics}. The app is live at \url{https://dan-cake-analytics.streamlit.app}.
+    \item[(iii)] \textbf{Website:} GitHub Pages was enabled for branch \texttt{main}, folder \texttt{/\penalty0\relax{}docs}. The site is live at \url{https://sumon-cse83.github.io/dan-cake-analytics}.
+    \item[(iv)] The website was regenerated with the real links (run inside \texttt{src}), then committed and pushed:
 \begin{singlespace}\scriptsize
 \begin{verbatim}
 python -m dancake.website --dashboard-url https://dan-cake-analytics.streamlit.app \
                           --repo-url https://github.com/sumon-cse83/dan-cake-analytics
 \end{verbatim}
 \end{singlespace}
-    \item[5.] Every later \texttt{git pushes} to \texttt{main} redeploys both the dashboard and the website automatically (Figure 4.8).
+    \item[(v)] Every later \texttt{git pushes} to \texttt{main} redeploys both the dashboard and the website automatically (Figure 4.8).
 \end{itemize}
 
 \section{Re-using the framework for another project}

@@ -5,7 +5,7 @@ This chapter explains the conduct and the choices of this research study. It sta
 
 \section{Research approach}
 
-The research is conducted as design-science research using a quantitative approach to analyze empirical data within a large dataset of sales transactions. The main output of this research is the analytics framework for the stated business problem of the project. The framework is developed and rigorously evaluated against specific evaluation criteria for the business problem at hand. The research follows the guidelines for design-science research in information systems as proposed by Hevner et al. (2004). In general, the output of design-science research has to address a relevant problem, be evaluated rigorously and also be presented to an audience of researchers as well as to managers of companies. The overall lifecycle of the analysis within this research follows the CRISP-DM-model (Shearer, 2000) which is detailed within the project proposal in ten phases (Figure 3.1).
+The research is conducted as design-science research using a quantitative approach to analyze empirical data within a large dataset of sales transactions. The main output of this research is the analytics framework for the stated business problem of the project. The framework is developed and rigorously evaluated against specific evaluation criteria for the business problem at hand. The research follows the guidelines for design-science research in information systems as proposed by~\cite{hevner2004}. In general, the output of design-science research has to address a relevant problem, be evaluated rigorously and also be presented to an audience of researchers as well as to managers of companies. The overall lifecycle of the analysis within this research follows the CRISP-DM-model~\cite{shearer2000} which is detailed within the project proposal in ten phases (Figure 3.1).
 
 \begin{figure}[H]
     \centering
@@ -16,11 +16,11 @@ The research is conducted as design-science research using a quantitative approa
 
 \section{Research philosophy and design}
 
-Research design as described by Saunders et al. (2019) refers to the layers of a `research onion' that start with the underlying research philosophy and move through to the specific methods for data collection and analysis. My choices at each of the layers and the reasons for them are shown in Table 3.1.
+Research design as described by~\cite{saunders2019} refers to the layers of a `research onion' that start with the underlying research philosophy and move through to the specific methods for data collection and analysis. My choices at each of the layers and the reasons for them are shown in Table 3.1.
 
 \begin{table}[H]
     \centering
-    \caption{The Research Design Choices -- Reflected through the Layers of Saunders et al. (2019).}
+    \caption{The Research Design Choices -- Reflected through the Layers of~\cite{saunders2019}.}
     \label{tab:3_1}
     \vspace{2pt}
     \small
@@ -31,8 +31,8 @@ Research design as described by Saunders et al. (2019) refers to the layers of a
     \textbf{Layer} & \textbf{Choice} & \textbf{Justification} \\ \hline
     Philosophy & Positivism with a pragmatic orientation & Sales outcomes are measurable and the hypotheses can be tested objectively; the pragmatic orientation reflects the aim of building a useful artefact \\
     Approach to theory & Deductive & Analysis of existing theory Data Service transactions included in seminal work (List topline per Layer) lends itself to formulation of hypotheses, H1--H7, that can then be put to test utilizing data. \\
-    Methodological choice & Mono-method quantitative & All evidence is numerical: transactions, metrics and test statistics (Creswell and Creswell, 2018) \\
-    Strategy & Design-science research with a single in-depth case & Develop and evaluate an artefact using data from one company over time (Hevner et al., 2004; Peffers et al., 2007). \\
+    Methodological choice & Mono-method quantitative & All evidence is numerical: transactions, metrics and test statistics~\cite{creswell2018} \\
+    Strategy & Design-science research with a single in-depth case & Develop and evaluate an artefact using data from one company over time~\cite{hevner2004}, \cite{peffers2007}. \\
     Time horizon & Longitudinal & 81 months of transactions allow trends, seasonality and out-of-time testing \\
     Data collection & Secondary, archival & A transaction export; no human participants are involved \\
     Analysis & Descriptive, inferential and predictive & Descriptive statistics, non-parametric tests, econometric and machine-learning models \\ \hline
@@ -46,10 +46,10 @@ The research study has been conducted within the design science research framewo
 Four analytical problems from the business problems are presented in this section.
 
 \begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
-    \item[1.] Demand forecasting (regression). Here we attempt to forecast on a monthly basis the number of units of each product that will be sold. This shall facilitate the tasks of production and inventory management.
-    \item[2.] Large-order prediction (classification). Decide whether an order to be entered currently is going to be a large order (\textgreater{} 10 units). Support the stocking of products and the allocation of delivery capacity.
-    \item[3.] Segmentation (clustering). The artefact segments in terms of products and market cells (region $\times$ channel $\times$ customer type) and supports a portfolio strategy as well as a sales-force strategy.
-    \item[4.] Anomaly detection. Identifying unusual trading days and suspicious transactions for monitoring and data quality purposes.
+    \item[(i)] Demand forecasting (regression). Here we attempt to forecast on a monthly basis the number of units of each product that will be sold. This shall facilitate the tasks of production and inventory management.
+    \item[(ii)] Large-order prediction (classification). Decide whether an order to be entered currently is going to be a large order (\textgreater{} 10 units). Support the stocking of products and the allocation of delivery capacity.
+    \item[(iii)] Segmentation (clustering). The artefact segments in terms of products and market cells (region $\times$ channel $\times$ customer type) and supports a portfolio strategy as well as a sales-force strategy.
+    \item[(iv)] Anomaly detection. Identifying unusual trading days and suspicious transactions for monitoring and data quality purposes.
 \end{itemize}
 
 \section{Data}
@@ -96,13 +96,13 @@ We specify a date format and convert number-type columns. Any such value that ca
 
 \subsection{Missing-value treatment}
 
-A decision hierarchy was implemented, following Garc\'{\i}a et al. (2015):
+A decision hierarchy was implemented, following~\cite{garcia2015}:
 
 \begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
-    \item[1.] derive the value exactly from other columns where an identity exists (for example, quantity = gross/\penalty301\relax{}market price, or year and month from the date);
-    \item[2.] drop the row if an essential identifier (transaction ID, date, product) is missing, because a guess would amount to fabrication;
-    \item[3.] impute numeric gaps with the median of the same product, which is robust to skew;
-    \item[4.] For missing product attributes: impute the mode of this product for this observation. For missing market attributes: flag these as Unknown.
+    \item[(i)] derive the value exactly from other columns where an identity exists (for example, quantity = gross/\penalty301\relax{}market price, or year and month from the date);
+    \item[(ii)] drop the row if an essential identifier (transaction ID, date, product) is missing, because a guess would amount to fabrication;
+    \item[(iii)] impute numeric gaps with the median of the same product, which is robust to skew;
+    \item[(iv)] For missing product attributes: impute the mode of this product for this observation. For missing market attributes: flag these as Unknown.
 \end{itemize}
 
 The robustness of the sales value derivation (by the accounting identities for quantity, gross/\penalty301\relax{}market price and sales value) was verified in practice tests with 3\% of cells removed at random. This outperformed simple mean imputation by several units in each order.
@@ -139,7 +139,7 @@ To enable training, testing and even prediction of future values, transactions h
 
 \subsection{Temporal hold-out}
 
-Since time is of the essence for this problem, we train and test supervised models on years 2020--2024 vs. January 2025 -- September 2026, i.e., 21 months in the future. We don't use random train/\penalty301\relax{}test splits since then the model would learn to predict after the events that it is to predict for (Bergmeir and Ben\'{\i}tez, 2012).
+Since time is of the essence for this problem, we train and test supervised models on years 2020--2024 vs. January 2025 -- September 2026, i.e., 21 months in the future. We don't use random train/\penalty301\relax{}test splits since then the model would learn to predict after the events that it is to predict for~\cite{bergmeir2012}.
 
 \subsection{Hyper-parameter tuning}
 
@@ -158,19 +158,19 @@ For the regression task WAPE (Weighted Absolute Percentage Error) is the preferr
 
 \subsection{Benchmarks}
 
-As stated in Makridakis et al. (2018), we compare the performance of all the forecasting models against two naive models: naive (predicting next month to equal the value of the current month) and seasonal naive (predicting next month to equal the same month of the year in the historical data). For company-level models, the Holt--Winters and SARIMA models have been used as a statistical `benchmark'. The majority-class rule is used as a benchmark for the classification tasks.
+As stated in~\cite{makridakis2018}, we compare the performance of all the forecasting models against two naive models: naive (predicting next month to equal the value of the current month) and seasonal naive (predicting next month to equal the same month of the year in the historical data). For company-level models, the Holt--Winters and SARIMA models have been used as a statistical `benchmark'. The majority-class rule is used as a benchmark for the classification tasks.
 
 \section{Statistical analysis}
 
-We used descriptive statistics, the non-parametric Spearman's rank-order correlation coefficient (robust to skewed data) as well as the non-parametric Kruskal--Wallis test and the $\chi^2$ test of independence for comparisons between groups. Given the very large sample size under consideration almost any difference would be statistically significant. Therefore, we also reported the corresponding effect sizes ($\varepsilon^2$, $\rho^2$, Cram\'er's V). We used a fixed-effects log--log regression to estimate the price elasticity of demand (Wooldridge, 2020).
+We used descriptive statistics, the non-parametric Spearman's rank-order correlation coefficient (robust to skewed data) as well as the non-parametric Kruskal--Wallis test and the $\chi^2$ test of independence for comparisons between groups. Given the very large sample size under consideration almost any difference would be statistically significant. Therefore, we also reported the corresponding effect sizes ($\varepsilon^2$, $\rho^2$, Cram\'er's V). We used a fixed-effects log--log regression to estimate the price elasticity of demand~\cite{wooldridge2020}.
 
-For the same reason non-parametric tests were chosen for the above analyses of order quantity and value. The two variables are strongly right-skewed with skewness values of 3.12 and 4.47 respectively (see Field, 2018, p. 238). Therefore, ANOVA and Pearson correlation are not appropriate for these variables. The Kruskal--Wallis statistic for comparing mean ranks of k groups is given by the formula:
+For the same reason non-parametric tests were chosen for the above analyses of order quantity and value. The two variables are strongly right-skewed with skewness values of 3.12 and 4.47 respectively (see~\cite[p.~238]{field2018}). Therefore, ANOVA and Pearson correlation are not appropriate for these variables. The Kruskal--Wallis statistic for comparing mean ranks of k groups is given by the formula:
 
 \[
 H = \frac{12}{n(n+1)} \sum_{j=1}^{k} \frac{R_j^2}{n_j} - 3(n+1), \qquad \varepsilon^2 = \frac{H}{(n^2-1)/(n+1)},
 \]
 
-The share of rank variance that can be explained by the grouping is denoted by $\varepsilon^2$. For the above-mentioned test statistics their respective values were determined as follows: R\textsubscript{j} is the sum of the ranks of the kth group with n\textsubscript{j} cases, $\chi^2$ is the Pearson X\textsuperscript{2}-statistic, n is the total sample size, r and c are the number of rows and columns of the contingency table, respectively. We use the conventions of Cohen (1988) for assessing the strength of the relationships found. All tests were conducted at a significance level of $\alpha$ = .05.
+The share of rank variance that can be explained by the grouping is denoted by $\varepsilon^2$. For the above-mentioned test statistics their respective values were determined as follows: R\textsubscript{j} is the sum of the ranks of the kth group with n\textsubscript{j} cases, $\chi^2$ is the Pearson X\textsuperscript{2}-statistic, n is the total sample size, r and c are the number of rows and columns of the contingency table, respectively. We use the conventions of~\cite{cohen1988} for assessing the strength of the relationships found. All tests were conducted at a significance level of $\alpha$ = .05.
 
 \section{Two complementary modelling studies}
 
@@ -178,17 +178,17 @@ To address the two aims of the predictive work, the production study (Section 5.
 
 \section{Tools and environment}
 
-The implementation is based on Python 3 with the standard libraries for data manipulation, pandas (McKinney, 2022) and NumPy (Walt et al., 2011) for data storage and manipulation, for statistics and for time-series models, such as SciPy (Jones et al., 2001) and statsmodels (Seabold and Perktomian, 2010), for machine learning, scikit-learn (Pedregosa et al., 2011), in particular XGBoost (Chen and Guestrin, 2016) for gradient boosting, for creating figures, such as Matplotlib (Hunter, 2007) and Plotly (constitution, 2015), for storing dimensional data, SQLite ( rowNum, 2009), and for the web interface, Streamlit (Streamlit, 2024). All the Python code for the study has been uploaded to GitHub (github, 2024), the dashboard to Streamlit Community Cloud (Streamlit, 2024) and the website to GitHub Pages (github, 2024). The report has been written in LaTeX (Linux, 2004). All random numbers have been generated using fixed seeds, i.e. always the same number, 42 (Adams, 1979).
+The implementation is based on Python 3 with the standard libraries for data manipulation, pandas~\cite{mckinney2022} and NumPy~\cite{vanderwalt2011} for data storage and manipulation, for statistics and for time-series models, such as SciPy~\cite{jones2001} and statsmodels~\cite{seabold2010}, for machine learning, scikit-learn~\cite{pedregosa2011}, in particular XGBoost~\cite{chen2016} for gradient boosting, for creating figures, such as Matplotlib~\cite{hunter2007} and Plotly~\cite{plotly2015}, for storing dimensional data, SQLite~\cite{sqlite2009}, and for the web interface, Streamlit~\cite{streamlit2024}. All the Python code for the study has been uploaded to GitHub~\cite{github2024}, the dashboard to Streamlit Community Cloud~\cite{streamlit2024} and the website to GitHub Pages~\cite{github2024}. The report has been written in LaTeX~\cite{mittelbach2004}. All random numbers have been generated using fixed seeds, i.e. always the same number, 42~\cite{adams1979}.
 
 \section{Validity and reliability}
 
-As experiments, computational studies also are affected by four main classes of threats to validity (Shadish et al., 2002; Wohlin et al., 2012).
+As experiments, computational studies also are affected by four main classes of threats to validity~\cite{shadish2002}, \cite{wohlin2012}.
 
-Missing data is another risk for the analysis. As mentioned by Little and Rubin (2019), data can be missing completely at random (MCAR), missing at random (MAR) or missing not at random (MNAR). In order to stay on the safe side only MCAR and MAR can be imputed without bias. Hence, the preprocessing hierarchy first derives values from exact accounting identities and only in a second step statistically imputes values that could not be derived.
+Missing data is another risk for the analysis. As mentioned by~\cite{little2019}, data can be missing completely at random (MCAR), missing at random (MAR) or missing not at random (MNAR). In order to stay on the safe side only MCAR and MAR can be imputed without bias. Hence, the preprocessing hierarchy first derives values from exact accounting identities and only in a second step statistically imputes values that could not be derived.
 
 \section{Ethical considerations}
 
-The analyzed data do not contain any customer specific data such as names and addresses. Customers are represented by two characteristics: type (e.g. Retailer) and region. All data is used for academic purposes within the scope of this proposal. All model limitations and uncertainties are reported transparently (Section 6.5). All forecasts will be treated with skepticism and not put directly into practice. All public repository data is aggregated and the raw transaction file is kept private.
+The analyzed data do not contain any customer specific data such as names and addresses. Customers are represented by two characteristics: type (e.g. Retailer) and region. All data is used for academic purposes within the scope of this proposal. All model limitations and uncertainties are reported transparently (Section 6.4). All forecasts will be treated with skepticism and not put directly into practice. All public repository data is aggregated and the raw transaction file is kept private.
 
 \section{Chapter summary}
 

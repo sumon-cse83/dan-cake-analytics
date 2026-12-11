@@ -1,17 +1,17 @@
 \chapter{Introduction}
 \label{chap:1}
 
-This chapter outlines the business context for the study and presents the motivations behind the work, states the problems that need to be solved, outlines the aim of the study and the objectives to be achieved. In addition, the chapter states the research questions that need to be answered and the hypotheses which are tested in the study. The chapter also outlines the scope of the study and the study's contributions. Finally, the chapter provides an outline for the six chapters of the report.
+This chapter outlines the business context for the study and presents the motivations behind the work, states the problems that need to be solved, outlines the objectives to be achieved. In addition, the chapter states the research questions that need to be answered and the hypotheses which are tested in the study. The chapter also outlines the scope of the study and the study's contributions. Finally, the chapter provides an outline for the six chapters of the report.
 
 \section{Context of the study}
 
-As Hyndman and Athanasopoulos (2021) pointed out that FMCG companies have to make thousands of decisions daily. The number of each decision is small but the total value of all these decisions determines the total profitability of the company. As the shelf life of most of bakery products is very short, over producing them would result in wastes very quickly and under producing them would result in empty shelves in the stores soon. Therefore knowing in advance how much a product would be sold in future is of high value to be ready to take right actions in advance.
+As \cite{hyndman2021} pointed out that FMCG companies have to make thousands of decisions daily. The number of each decision is small but the total value of all these decisions determines the total profitability of the company. As the shelf life of most of bakery products is very short, over producing them would result in wastes very quickly and under producing them would result in empty shelves in the stores soon. Therefore knowing in advance how much a product would be sold in future is of high value to be ready to take right actions in advance.
 
 Dan Cake is a packaged-cake product from a well-known fast-moving consumer goods (FMCG) company in Bangladesh. They sell single-serve muffins, and layer cake slices, pound cakes, Swiss rolls, cookies, and even premium products packaged as gift items that are sold in general trade stores (retail stores located near consumers' homes), modern trade stores (supermarkets), through distributors and also online through e-commerce portals. The data for this research work consists of 500,000+ transaction records covering a period from January 2020 to September 2026. Given the nature of this data, it is too large and complex for spreadsheet analysis. However, the same data can be completely analyzed using open-source software within a laptop. This makes a perfect test case to develop and present a framework for intelligent data analysis for businesses.
 
 \section{Motivation}
 
-There are three things that have motivated me to carry out this study. Firstly, the role that analytics can play as a source of competitive advantage (Davenport and Harris, 2007; Provost and Fawcett, 2013). Many organizations are beginning to realize that data and models can provide a better basis for making decisions than traditional methods such as experience and intuition. Secondly, the increasing range of tools that are available for analytics, which enable anyone to build and use analytical models. These tools are no longer the reserve of large organizations and include a number of open-source libraries for data manipulation and machine learning (McKinney, 2022; Pedregosa et al., 2011) as well as free cloud-based platforms. Finally, I have been motivated by the warning in the literature that many studies carry out using predictive models report overly optimistic results, through information leakage, using random validation sets or the lack of a suitable benchmark (Kaufman et al., 2012; Bergmeir and Ben\'{\i}tez, 2012).
+There are three things that have motivated me to carry out this study. Firstly, the role that analytics can play as a source of competitive advantage~\cite{davenport2007}, \cite{provost2013}. Many organizations are beginning to realize that data and models can provide a better basis for making decisions than traditional methods such as experience and intuition. Secondly, the increasing range of tools that are available for analytics, which enable anyone to build and use analytical models. These tools are no longer the reserve of large organizations and include a number of open-source libraries for data manipulation and machine learning~\cite{mckinney2022}, \cite{pedregosa2011} as well as free cloud-based platforms. Finally, I have been motivated by the warning in the literature that many studies carry out using predictive models report overly optimistic results, through information leakage, using random validation sets or the lack of a suitable benchmark~\cite{kaufman2012}, \cite{bergmeir2012}.
 
 \section{Problem statement}
 
@@ -26,20 +26,6 @@ Most organizations rely on manual spreadsheets for their routine reporting. Thes
 
 Therefore, an integrated framework is to be developed to analyze historical information in order to predict future occurrences and provide decision making support in order to provide solutions to current problems and future opportunities.
 
-\section{Aim and objectives}
-
-The aim of this project is to establish an intelligent data analytics and machine learning framework for raw business data that can generate relevant and predictive information to facilitate better decision making.
-
-\begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
-    \item[O1.] Collect the business data from different sources and prepare a suitable data set for analysis.
-    \item[O2.] Develop a reusable preprocessing pipeline that handles missing values, duplicates, inconsistent and even abnormal data.
-    \item[O3.] Perform exploratory data analysis (EDA) and identify trends, relationships and patterns in the analyzed data.
-    \item[O4.] to develop machine-learning models for predictive analytics and to compare several algorithms;
-    \item[O5.] to develop an interactive analytical dashboard;
-    \item[O6.] to generate business-oriented insights and recommendations from the analytical results;
-    \item[O7.] Evaluate the accuracy and the added value of the proposed framework and indicate how its outputs will be used for taking management decisions.
-\end{itemize}
-
 \section{Research questions}
 
 \begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
@@ -53,6 +39,15 @@ The aim of this project is to establish an intelligent data analytics and machin
 \end{itemize}
 
 Section 5.7 answers each question explicitly.
+
+\section{Objectives}
+
+\begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
+    \item[O1.] Collect the business data from different sources and prepare a suitable data set for analysis. Develop a reusable preprocessing pipeline that handles missing values, duplicates, inconsistent and even abnormal data.
+    \item[O2.] Perform exploratory data analysis (EDA) and identify trends, relationships and patterns in the analyzed data.
+    \item[O3.] to develop machine-learning models for predictive analytics and to compare several algorithms;
+    \item[O4.] to develop an interactive analytical dashboard; to generate business-oriented insights and recommendations from the analytical results; Evaluate the accuracy and the added value of the proposed framework and indicate how its outputs will be used for taking management decisions.
+\end{itemize}
 
 \section{Research hypotheses}
 
@@ -70,7 +65,7 @@ The same 7 hypotheses are also stated as 7 alternative hypotheses (H$_a$) for th
 
 \section{Significance of the study}
 
-This study has significance to a company, to practitioners and to research. For a company, by showing how much can be done with existing data to support production, pricing, discount and distribution decisions. For practitioners, it provides a complete and fully reproducible example of how to do applied analytics in a complete and proper way using a simple open-source framework that can be reused in many contexts, pointing out good design choices as leakage-safe features, time-ordered validation, and generated reporting as opposed to others that incur well-known mistakes such as leakage through IDs, hard-coding of time-ordering, and manual reporting (Kaufman et al., 2012; Sculley et al., 2015). For research, it is a fully documented case study from the consumer-goods space in Bangladesh, a region not typically represented in analytics studies, which allows for interesting comparison of classical methods against machine learning methods within a single, fixed, framework (Hyndman and Athanasopoulos, 2021).
+This study has significance to a company, to practitioners and to research. For a company, by showing how much can be done with existing data to support production, pricing, discount and distribution decisions. For practitioners, it provides a complete and fully reproducible example of how to do applied analytics in a complete and proper way using a simple open-source framework that can be reused in many contexts, pointing out good design choices as leakage-safe features, time-ordered validation, and generated reporting as opposed to others that incur well-known mistakes such as leakage through IDs, hard-coding of time-ordering, and manual reporting~\cite{kaufman2012}, \cite{sculley2015}. For research, it is a fully documented case study from the consumer-goods space in Bangladesh, a region not typically represented in analytics studies, which allows for interesting comparison of classical methods against machine learning methods within a single, fixed, framework~\cite{hyndman2021}.
 
 \section{Scope}
 

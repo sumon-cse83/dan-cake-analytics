@@ -20,6 +20,7 @@
 
 \usepackage{verbatim}
 \usepackage[numbers]{natbib}      % Allows you to use BibTeX
+\usepackage{notoccite}            % a citation inside a caption does not change the IEEE numbering
 \usepackage{acronym} % For the List of Abbreviations. Read acronym.pdf on ctan.tug.org
 \usepackage{booktabs}% http://ctan.org/pkg/booktabs
 \newcommand{\tabitem}{~~\llap{\textbullet}~~}
@@ -359,7 +360,7 @@ $C$  & Penalty parameter of the support vector machine\\
 %\bibliography{References}   % Use the BibTeX file ``References.bib''.
 %\end{singlespace}
 %%\setlinespacing{1.44}
-\bibliographystyle{ieeetr}
+\bibliographystyle{IEEEtran}   % IEEE reference style
 %\bibliography{xbib}
 % An external Abstract that can be printed at the end of the document,
 % for separate submission to Rackham. Comment it out when not needed. - jg
@@ -370,7 +371,7 @@ $C$  & Penalty parameter of the support vector machine\\
 
 %\bibliographystyle{alpha}
 %\bibliographystyle{alpha}
-\nocite{*}
+%\nocite{*}   % IEEE style lists only the sources cited in the text
 \bibliography{bibfile}
 
 % Appendices (after the references, as in the report)

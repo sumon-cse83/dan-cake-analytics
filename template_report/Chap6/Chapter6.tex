@@ -1,11 +1,11 @@
-\chapter{Conclusion, Recommendations and Future Work}
+\chapter{Conclusion and Future Work}
 \label{chap:6}
 
-This final Chapter summarizes the research work presented in the thesis, recapitulates all the objectives of the study and maps out the findings to present management-oriented recommendations. It concludes the main contributions of the work, highlights some limitations, and outlines the methodology employed in the research and possible ways to extend it in the future.
+This final Chapter summarizes the research work presented in the thesis, recapitulates all the objectives of the study. It concludes the main contributions of the work, highlights some limitations, and outlines the methodology employed in the research and possible ways to extend it in the future.
 
 \section{Summary of the study}
 
-This project was intended to design and develop intelligent data analytics and machine learning framework that translates raw data into meaningful information and predictions for decision making. All objectives were met and the results presented in this chapter. A validated data set of 500000 business transactions was built, put into a dimensional data store (O1 and O2). Some key results of the exploratory and confirmatory analysis were: price-led growth, inelastic demand for price, very ineffective discount promotions, very strong end-of-year seasonality and very high geographical concentration as well as very high portfolio concentration (O3). Seven regression and seven classification algorithms as well as three clustering algorithms, several statistical forecasting methods and two anomaly detection methods were applied to the data and compared to each other using a strict time-ordered protocol (O4). Furthermore, the potential of each of the nine methods promised by the proposal was explored in detail and results obtained were consistent with results obtained using the overall framework (O4). The results were presented in an interactive 9-page data analytics dashboard as well as on a project website (O5). Automatically generated insights and recommendations were presented (O6). The framework's predictive performance, use, efficiency and reproducibility were assessed (O7).
+This project was intended to design and develop intelligent data analytics and machine learning framework that translates raw data into meaningful information and predictions for decision making. All objectives were met and the results presented in this chapter. A validated data set of 500000 business transactions was built, put into a dimensional data store (O1). Some key results of the exploratory and confirmatory analysis were: price-led growth, inelastic demand for price, very ineffective discount promotions, very strong end-of-year seasonality and very high geographical concentration as well as very high portfolio concentration (O2). Seven regression and seven classification algorithms as well as three clustering algorithms, several statistical forecasting methods and two anomaly detection methods were applied to the data and compared to each other using a strict time-ordered protocol (O3). Furthermore, the potential of each of the nine methods promised by the proposal was explored in detail and results obtained were consistent with results obtained using the overall framework (O3). The results were presented in an interactive 9-page data analytics dashboard as well as on a project website (O4). Automatically generated insights and recommendations were presented (O4). The framework's predictive performance, use, efficiency and reproducibility were assessed (O4).
 
 In conclusion, all value was created through integration and strict discipline of seven objective key steps, not through Big Data or a Big Algorithm in isolation. Value was created in seven steps of key equal importance. All simple models, on their own, with a few lines of code, were turned into highly reliable decision support models of value to decision makers, through strict discipline of 7 steps of key equal importance of validation, of feature design, of benchmark design, of clear communication. The error reduction over ``same as last year'' planning was 24.4\% on average for best models of all product-level forecasts, obtained by classic models and by machine-learning models, both used on their own, and together in best integration.
 
@@ -13,27 +13,13 @@ In conclusion, all value was created through integration and strict discipline o
 
 The research questions were all answered in Section~5.7, and the hypothesis decisions are summarized in Table 5.5.
 
-\section{Recommendations for management}
-
-Pricing and promotions: Use of a price inelastic demand, which does not increase order quantity when giving discounts. Review budget of discount around BDT 7.67m and test the impact of promotions through controlled experiments (e.g., A/\penalty301\relax{}B testing) to establish whether any additional value is created through any targeted promotions.
-
-The KPI for Volume growth needs to be reported separately and focus on increasing Volume in under-penetrated markets as well as within E-commerce. Since Volume growth depends on Price, therefore Volume growth needs to be reported as a separate KPI.
-
-Seasonal planning: Production and also the distributors stock can be built from October onwards for the peak in December. Also, in February there is time for maintenance and promotions on the products.
-
-Portfolio: Prioritize service levels for A-class products. Identify potential reviews for C-class products.
-
-Logistics: In this study, it has been found that most of the large orders are generated through distributor channel and some specific geographic locations. Based on these findings, Vehicle and Stock allocation can be planned.
-
-Control: A daily anomaly screen for data errors and operational anomalies completes the monitoring to greatly improve data quality and allow for early detection of problems.
-
 \section{Contributions of the study}
 
 Contribution to practice. We have developed a decision support tool that is running on the internet. On top of this tool, we developed a set of recommendations for the handling of a product portfolio. All components are open source; hence they can easily be used for other companies, even in other fields. Everything is configured from one place only. Hence no licenses have to be bought.
 
 This research includes new knowledge to be used by people in industries all over the world. The comparison of classical methods of forecasting with several types of regression analysis as well as with the predictions of seven different classifiers on a time-ordered large dataset of real sales of consumer goods in a country of South Asia was missing so far. Even though simple methods often outperform more complex methods in terms of predictive accuracy when the methods are validated honestly, the research includes new knowledge about price inelasticity, ineffectiveness of sales promotions in terms of order size, and the impact of sales channels on orders placed.
 
-Methodological contribution. The report describes how the report was generated automatically, how a full second and completely independent, statistical implementation of the models was developed, and how a full set of tests for data leakage have been written to guarantee reproducibility. The concerns of Sculley et al. (2015) and Kaufman et al. (2012) for reproducible applied analytics are thus addressed in practice.
+Methodological contribution. The report describes how the report was generated automatically, how a full second and completely independent, statistical implementation of the models was developed, and how a full set of tests for data leakage have been written to guarantee reproducibility. The concerns of~\cite{sculley2015} and~\cite{kaufman2012} for reproducible applied analytics are thus addressed in practice.
 
 \section{Limitations}
 
@@ -67,7 +53,7 @@ Advanced models: Hierarchical Reconciliation of product level time-series and co
 
 Generative-AI assistant: With Generative-AI assistance, a manager can ask a question such as `Why did Rangpur sales decline in March?' and receive a response. That response will be grounded in the framework's data and relevant metrics.
 
-Usability study: perform a usability study on the dashboard with managers by means of task-based tests and SUS scores (System Usability Scale by Brooke, 1996).
+Usability study: perform a usability study on the dashboard with managers by means of task-based tests and SUS scores (System Usability Scale by~\cite{brooke1996}).
 
 \section{Concluding remarks}
 

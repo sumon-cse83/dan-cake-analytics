@@ -5,7 +5,7 @@ In this chapter the methodology described in Chapter 3 is transformed into a wor
 
 \section{Requirements analysis}
 
-The requirements have been derived from the objectives (O1--O7) and the evaluation criteria of the project proposal (Sommerville 2016). The requirements have been split into two categories of functional requirements (what the system has to do) and non-functional requirements (the qualities that the system has to possess) in Tables 4.1 and 4.2. Each requirement has been mapped to the part of the system that satisfies it and to the evidence that it was met.
+The requirements have been derived from the objectives (O1--O4) and the evaluation criteria of the project proposal~\cite{sommerville2016}. The requirements have been split into two categories of functional requirements (what the system has to do) and non-functional requirements (the qualities that the system has to possess) in Tables 4.1 and 4.2. Each requirement has been mapped to the part of the system that satisfies it and to the evidence that it was met.
 
 \begin{table}[H]
     \centering
@@ -85,7 +85,7 @@ We never hand type any results so report, dashboard and website can not get out 
 
 \section{Module design}
 
-Each module has a single responsibility and exposes only a few methods. All project wide settings like path to input/\penalty301\relax{}output files, column names and the train/\penalty301\relax{}test split as well as the random seed are stored in a single configuration module to avoid ``configuration debt'' as described by Sculley et al. (2015) for machine-learning systems. The entire framework for the report, for the dashboard and for the website comprises about 3,900 lines of Python code.
+Each module has a single responsibility and exposes only a few methods. All project wide settings like path to input/\penalty301\relax{}output files, column names and the train/\penalty301\relax{}test split as well as the random seed are stored in a single configuration module to avoid ``configuration debt'' as described by~\cite{sculley2015} for machine-learning systems. The entire framework for the report, for the dashboard and for the website comprises about 3,900 lines of Python code.
 
 Figure~4.3 shows the order in which the orchestrator calls the modules and the artefacts that pass between them.
 
@@ -116,11 +116,11 @@ As a star schema, the data can also be queried directly in SQL. Appendix A conta
 The framework is presented to the users of the analytics -- the sales, the supply-chain and the senior managers -- through an Interactive dashboard. The Interactive dashboard is presented to the users in five sections and meets five goals as presented in Section 4.5.1 -- The Interactive dashboard.
 
 \begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
-    \item[1.] Key performance indicators (KPIs) clearly visible on the so-called overview page to allow for immediate grasping of current status of net sales in terms of both money and volume of goods sold as well as of orders. Also average order value as well as discount rate and year-to-date growth are clearly depicted on this page.
-    \item[2.] Consistent filtering: all pages use the same filters for years, region, sales channel, customer group and product category.
-    \item[3.] The three management questions: Pages progress from what happened (overview, trends, products, markets) to why (drivers, segments) and what next (forecast, anomalies, recommendations).
-    \item[4.] Honest presentation: The historical forecasts are always presented with their corresponding prediction intervals. Model accuracy is also available to the user and color is only used to mean. All decoration that does not contain data (such as 3-D plots, gauges, etc.) has been avoided, following Tufte (2001).
-    \item[5.] Free and accessible: the dashboard can be viewed in any web browser at no charge.
+    \item[(i)] Key performance indicators (KPIs) clearly visible on the so-called overview page to allow for immediate grasping of current status of net sales in terms of both money and volume of goods sold as well as of orders. Also average order value as well as discount rate and year-to-date growth are clearly depicted on this page.
+    \item[(ii)] Consistent filtering: all pages use the same filters for years, region, sales channel, customer group and product category.
+    \item[(iii)] The three management questions: Pages progress from what happened (overview, trends, products, markets) to why (drivers, segments) and what next (forecast, anomalies, recommendations).
+    \item[(iv)] Honest presentation: The historical forecasts are always presented with their corresponding prediction intervals. Model accuracy is also available to the user and color is only used to mean. All decoration that does not contain data (such as 3-D plots, gauges, etc.) has been avoided, following~\cite{tufte2001}.
+    \item[(v)] Free and accessible: the dashboard can be viewed in any web browser at no charge.
 \end{itemize}
 
 \subsection{Implementation}
@@ -177,7 +177,7 @@ This procedure can be followed after a custom domain name has been purchased in 
 
 \section{Testing and quality assurance}
 
-Testing of the system for the project follows Sommerville's (2016) recommendations by means of automated unit tests for the very critical subprograms whose malfunction would result in silent corruption of results, followed by tests of integration and acceptance tests against the respective requirements in the pipeline.
+Testing of the system for the project follows the recommendations of~\cite{sommerville2016} by means of automated unit tests for the very critical subprograms whose malfunction would result in silent corruption of results, followed by tests of integration and acceptance tests against the respective requirements in the pipeline.
 
 Unit tests: As mentioned above, for the components where silent damage of results would occur, all unit tests for the pipeline's components are included in test suite tests/\penalty301\relax{}test\_pipeline.py. Running them with pytest takes about 2 seconds for all 9 test cases. All tests pass.
 

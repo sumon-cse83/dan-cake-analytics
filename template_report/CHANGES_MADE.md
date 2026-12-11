@@ -262,3 +262,87 @@ These look like slips, but fixing them would change your wording, so they were n
 - **Section 5.7**: "an interactive dashboard (created with Tableau Online ...)" - the dashboard is built with Streamlit everywhere else in the report.
 
 Totals: 19 spelling, 41 math-symbol, 3 number corrections; 40 deletions of pointers to removed items; 53 renumbered references.
+
+## 13. IEEE citation style (your instruction of 11 December 2026)
+
+Your sentences, their order and the layout were kept. Only the changes below were made. Section 11's short list of 23 books is replaced by the full IEEE reference list described in 13.2.
+
+### 13.1 Citations in the text
+
+- Every author-year citation (165 places in Chapters 1-6) is now an IEEE reference number in square brackets. Writer names, book names and years no longer appear in any paragraph. Examples:
+  - "(Davenport and Harris, 2007; Provost and Fawcett, 2013)" → "[2], [3]"
+  - "As Hyndman and Athanasopoulos (2021) pointed out that" → "As [1] pointed out that"
+  - Table 2.1, column Source: "Shearer (2000)" → "[12]"
+- Page and chapter numbers stay inside the bracket: [7, Ch. 9], [1, Ch. 11], [32, Ch. 5], [25, Ch. 3], [66, p. 238]. "Section 10" is written the IEEE way: [41, Sec. 10].
+- A source cited again keeps its first number (for example Streamlit is [74] both times in Section 3.9).
+- Names that are part of a method's name were kept, because they name a method and are not citations: Holt-Winters, "the method of Ward", Davies-Bouldin index, Kruskal-Wallis, Cramér's V, Lloyd's algorithm, Bayes error rate.
+
+Two sentences needed a small change because the writer's name was the subject or a possessive:
+
+| Where | Your text | Now |
+|---|---|---|
+| Section 2.11 | Sculley and colleagues (Sculley et al., 2015) state that | [8] state that |
+| Section 4.7 | follows Sommerville's (2016) recommendations | follows the recommendations of [52] |
+
+### 13.2 Reference list
+
+- Style: IEEE (style file IEEEtran), numbered [1]-[80] in the order in which the sources are first cited.
+- Why 80 entries instead of 23: in IEEE style every number in the text must point to a full entry in the list, and the list holds only sources that are cited in the text. Your text cites 80 different sources, so the short list of 23 books was replaced by 80 entries with full details (authors, title, edition, city, publisher, year; for articles: journal, volume, issue, pages).
+- 69 entries come from the reference list in your Word file, with the same details. Kotler and Keller, *Marketing Management* (2016), is in your Word list but is not cited in the text, so IEEE style leaves it out.
+- 11 sources are cited in your text but had no entry in your Word list, so entries were added: Holt (1957) [22], NumPy [68], SciPy [69], statsmodels [70], Matplotlib [71], Plotly [72], SQLite [73], Streamlit [74], GitHub [75], LaTeX [76], Adams (1979) [77].
+- Journal names use the IEEE abbreviations (for example *Int. J. Forecasting*, *Mach. Learn.*, *IEEE Trans. Inf. Theory*). Works with more than six authors show the first author and "et al."
+- The citation in the caption of Table 3.1 does not make Saunders number [1]: the package `notoccite` keeps the List of Tables out of the numbering, so Saunders is [62], where Section 3.2 first cites it.
+- `\nocite{*}` was switched off, because IEEE lists only cited sources (all 80 entries are cited).
+
+The unusual citations listed in section 12 now point to these entries (please confirm):
+
+| Where | Your text | Number and entry |
+|---|---|---|
+| Section 2.5.2 | Montgomery, Peck, & Vailleux, 2021 | [25] Montgomery, Peck and Vining, *Introduction to Linear Regression Analysis*, 2021 |
+| Section 2.5.2 | Kelleher, Mac Namee, & D Keynes (2020) | [35] Kelleher, Mac Namee and D'Arcy, 2020 |
+| Section 2.5.2 | Raschka, Vitus, & Roggow (2022) | [37] Raschka, Liu and Mirjalili, 2022 |
+| Section 3.9 | NumPy (Walt et al., 2011) | [68] S. van der Walt, S. C. Colbert and G. Varoquaux, 2011 |
+| Section 3.9 | statsmodels (Seabold and Perktomian, 2010) | [70] S. Seabold and J. Perktold, 2010 |
+| Section 3.9 | Plotly (constitution, 2015) | [72] Plotly Technologies Inc., "Collaborative data science", 2015 |
+| Section 3.9 | SQLite ( rowNum, 2009) | [73] D. R. Hipp, "SQLite", 2009 |
+| Section 3.9 | LaTeX (Linux, 2004) | [76] F. Mittelbach et al., *The LaTeX Companion*, 2nd ed., 2004 |
+| Section 5.3.5 | (Besimar, 2001) | [45] L. Breiman, "Random forests", 2001 |
+
+### 13.3 Chapter 1: Research questions and Objectives
+
+- "1.4 Aim and objectives": "Aim and" and the aim sentence were deleted; the section is now "Objectives".
+- The research questions now come first: 1.4 Research questions, 1.5 Objectives (1.6 onwards unchanged).
+- Objectives merged as you asked. Every sentence is unchanged; the sentences are only placed together:
+  - O1 = old O1 + O2
+  - O2 = old O3
+  - O3 = old O4
+  - O4 = old O5 + O6 + O7
+- Chapter 1 introduction: "outlines the aim of the study and the objectives to be achieved" → "outlines the objectives to be achieved" (the aim was deleted).
+- Objective numbers in other chapters: Section 4.1 "(O1--O7)" → "(O1--O4)"; Section 6.1 "(O1 and O2)" → "(O1)", "(O3)" → "(O2)", "(O4)" → "(O3)" (twice), "(O5)", "(O6)" and "(O7)" → "(O4)".
+
+### 13.4 (IQR) and roman numbering
+
+- Section 2.3: "the inter-quartile range (IQR) and the median absolute deviation" → "the inter-quartile range and the median absolute deviation". This was the only "(IQR)" in a paragraph. "IQR" in formulas, in "the IQR method" and in the List of Abbreviations is unchanged.
+- Numbered lists now use roman numerals (i), (ii), (iii) ...: Sections 3.3, 3.5.2, 4.5.1, 5.1.7, 5.3.12, 5.4 and Appendix B.4 (39 items).
+- Numbers inside sentences too: "(1) ... (2) ..." → "(i) ... (ii) ..." in Sections 2.11, 2.13, 5.3.2 and 5.7.
+- Labels such as RQ1-RQ7, H1-H7, O1-O4 and the section numbers were kept: they are names, not list numbers.
+
+### 13.5 Chapter 6
+
+- Title: "Conclusion, Recommendations and Future Work" → "Conclusion and Future Work".
+- Section 6.3 "Recommendations for management" (6 paragraphs) deleted. Sections 6.4-6.8 are now 6.3-6.7.
+- Chapter introduction: " and maps out the findings to present management-oriented recommendations" deleted (it described the deleted section).
+- Section 3.11: "(Section 6.5)" → "(Section 6.4)", because Limitations is now Section 6.4.
+
+### 13.6 Numbering check, top to bottom
+
+Chapters I-VI, all section numbers, figure and table numbers, the cross-references in the text ("Section 5.7", "Section 1.6", "Table 5.5" ...) and the reference numbers [1]-[80] were checked in the rebuilt PDF (105 pages; the reference list now takes 7 pages).
+
+### 13.7 Please check these yourself
+
+- Section 6.1: "seven objective key steps", "seven steps" and "7 steps" were left as written. If "seven" meant the seven old objectives, it should now be "four".
+- Chapter 6 introduction now reads "...summarizes the research work presented in the thesis, recapitulates all the objectives of the study." (the deleted part began with "and").
+- Section 2.3: "[19] in his comprehensive review": "his" refers to the writer.
+- The entries added for SQLite [73] and LaTeX [76] (your text: "rowNum, 2009" and "Linux, 2004"): please confirm these are the works you meant.
+
+Totals for this round: 165 citations numbered; 80 references; 39 list items and 11 in-sentence numbers changed to roman numerals; 1 "(IQR)" removed; deleted: the aim sentence, Section 6.3 Recommendations for management and the two places that pointed to them; 9 objective and section numbers corrected.
