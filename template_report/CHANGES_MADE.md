@@ -346,3 +346,19 @@ Chapters I-VI, all section numbers, figure and table numbers, the cross-referenc
 - The entries added for SQLite [73] and LaTeX [76] (your text: "rowNum, 2009" and "Linux, 2004"): please confirm these are the works you meant.
 
 Totals for this round: 165 citations numbered; 80 references; 39 list items and 11 in-sentence numbers changed to roman numerals; 1 "(IQR)" removed; deleted: the aim sentence, Section 6.3 Recommendations for management and the two places that pointed to them; 9 objective and section numbers corrected.
+
+## 14. Chapter 6: four sections deleted (your second instruction of 11 December 2026)
+
+- Deleted as you asked: 6.2 Achievement of the objectives, 6.3 Contributions of the study, 6.4 Limitations, 6.5 Reflection on the methodology.
+- Chapter 6 now has: 6.1 Summary of the study, 6.2 Future work (was 6.6), 6.3 Concluding remarks (was 6.7).
+- Two places pointed to the deleted sections. Only the pointer was deleted:
+
+| Where | Your text | Now |
+|---|---|---|
+| Chapter 6 introduction | It concludes the main contributions of the work, highlights some limitations, and outlines the methodology employed in the research and possible ways to extend it in the future. | It outlines possible ways to extend it in the future. |
+| Section 3.11 | reported transparently (Section 6.4). | reported transparently. |
+
+- Reference list unchanged: the two citations in the deleted Contributions section ([8] and [6]) are also cited earlier in the report, so all 80 references keep their numbers.
+- The PDF now has 104 pages.
+
+Please check yourself: Section 3.11 still says "All model limitations and uncertainties are reported transparently.", but the report no longer has a Limitations section.
