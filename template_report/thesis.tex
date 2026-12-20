@@ -70,6 +70,7 @@
 
 \usepackage[nottoc,notlof,notlot]{tocbibind}
 \renewcommand\bibname{References}
+\renewcommand{\thesubsubsection}{(\roman{subsubsection})} % numbers under a sub-title in roman numerals
 
 \makenomenclature
 %\makenomenclature
@@ -212,15 +213,12 @@
 \textbf{AUC}  & Area Under the (ROC) Curve\\
 \textbf{BDT}  & Bangladeshi Taka\\
 \textbf{BI}  & Business Intelligence\\
-\textbf{CAGR}  & Compound Annual Growth Rate\\
 \textbf{CART}  & Classification and Regression Trees\\
 \textbf{CI/\penalty301\relax{}CD}  & Continuous Integration / Continuous Deployment\\
 \textbf{CRISP-DM}  & Cross-Industry Standard Process for Data Mining\\
 \textbf{CV}  & Cross-Validation\\
 \textbf{DSS}  & Decision Support System\\
 \textbf{EDA}  & Exploratory Data Analysis\\
-\textbf{GT / MT}  & General Trade / Modern Trade\\
-\textbf{HW}  & Holt--Winters exponential smoothing\\
 \textbf{IQR}  & Inter-Quartile Range\\
 \textbf{KNN}  & \textit{k}-Nearest Neighbours\\
 \textbf{KPI}  & Key Performance Indicator\\
@@ -229,11 +227,7 @@
 \textbf{MAPE}  & Mean Absolute Percentage Error\\
 \textbf{ML}  & Machine Learning\\
 \textbf{MSE / RMSE}  & (Root) Mean Squared Error\\
-\textbf{OLS}  & Ordinary Least Squares\\
-\textbf{OOB}  & Out-of-Bag (random forest validation)\\
-\textbf{PCA}  & Principal Component Analysis\\
 \textbf{PR-AUC}  & Area under the Precision--Recall curve\\
-\textbf{RBF}  & Radial Basis Function (kernel)\\
 \textbf{ROC}  & Receiver Operating Characteristic\\
 \textbf{SARIMA}  & Seasonal Auto-Regressive Integrated Moving Average\\
 \textbf{SHAP}  & SHapley Additive exPlanations\\
@@ -241,7 +235,6 @@
 \textbf{SUS}  & System Usability Scale\\
 \textbf{SVM / SVR}  & Support Vector Machine / Regression\\
 \textbf{WAPE}  & Weighted Absolute Percentage Error\\
-\textbf{XAI}  & Explainable Artificial Intelligence\\
 \end{longtable}
 
 
@@ -262,15 +255,12 @@ $\hat{y}_i$  & Predicted value of observation $i$\\
 $\bar{y}$  & Overall mean of the actual values\\
 $R^2$  & Coefficient of determination\\
 $Q_1^{(p)}, Q_3^{(p)}$  & First and third quartiles of the log-scaled order quantities of product $p$\\
-$\tilde{\mu}_k$  & Smoothed target encoding of level $k$\\
 $H$  & Kruskal--Wallis test statistic\\
 $\varepsilon^2$  & Effect size of the Kruskal--Wallis test\\
 $\rho$  & Correlation coefficient\\
 $\chi^2$  & Pearson chi-square test statistic\\
 $\alpha$  & Significance level ($\alpha$ = .05)\\
 $\hat{\beta}$  & Estimated price elasticity of demand\\
-$\nu$  & Learning rate of gradient boosting\\
-$C$  & Penalty parameter of the support vector machine\\
 \end{tabular}
 
 %\input{Preface}
@@ -372,7 +362,10 @@ $C$  & Penalty parameter of the support vector machine\\
 %\bibliographystyle{alpha}
 %\bibliographystyle{alpha}
 %\nocite{*}   % IEEE style lists only the sources cited in the text
+\begin{singlespace} % Bibliography must be single spaced
+\setlength{\bibsep}{3pt}
 \bibliography{bibfile}
+\end{singlespace}
 
 % Appendices (after the references, as in the report)
 \startappendices

@@ -362,3 +362,340 @@ Totals for this round: 165 citations numbered; 80 references; 39 list items and 
 - The PDF now has 104 pages.
 
 Please check yourself: Section 3.11 still says "All model limitations and uncertainties are reported transparently.", but the report no longer has a Limitations section.
+
+## 15. Fresh copy in PDF and Word (12 December 2026)
+
+Your teacher's plagiarism checker said the PDF was "virus affected". No text was changed for this.
+
+- **Check of the PDF:** it contains none of the things PDF viruses use (no JavaScript, no automatic actions, no attached files, no forms, no links); nothing was added to the file after LaTeX made it, and the website copy is the same file.
+- **VirusTotal scan (12 December 2026):** both fresh files were uploaded to VirusTotal; no antivirus engine flagged either file. Anyone can open the reports:
+  - PDF: 0 of 63 engines flagged it (10 more cannot read PDF files): https://www.virustotal.com/gui/file/2921fdb94e19c896605085b20674eb2c5378c44f203414735b8533b7432625a1
+  - Word: 0 of 65 engines flagged it (8 more cannot read Word files): https://www.virustotal.com/gui/file/a47baa0716332f51cb1acbf3d1490b609ffa16fa9312e010a8f3398375037719
+  - Screenshots: `fresh_copy/VirusTotal_result_PDF.png` and `fresh_copy/VirusTotal_result_Word.png`. The long codes are the files' SHA-256 fingerprints: if a file changes, it gets a new code and needs a new scan.
+- **Fresh PDF:** built again from clean sources (104 pages; same text and same look on every page), then saved with a simpler file structure (a classic cross-reference table instead of compressed object streams) and with the title, author and subject filled in.
+- **Word file:** made from the same LaTeX sources by `tools/thesis_to_word.py` and `tools/thesis_word_finish.ps1` (Microsoft Word does the final step). Same wording, numbering, citations and references; equations are pictures. No macros, no embedded objects, no links to outside files.
+- **Files:** `fresh_copy/Md_Jahangir_Alam_253032_Final_Project_Report.pdf` and `fresh_copy/Md_Jahangir_Alam_253032_Final_Project_Report.docx`.
+
+## 16. Report shortened to 64 pages, with appendices and 30 references (your instructions of 20 December 2026)
+
+Your instructions: do not change any word or sentence, do not change the pattern, keep the report within 65 pages, delete less important sentences, figures, tables and pages, check the numbering from beginning to end, use roman numerals under the sub-titles, update the Overleaf project in the university template, keep the references to 1 or 2 pages (about 30 important references), and include the appendices at the end. Earlier the same day you gave the first seven points with a 50-page limit (49-page version) and then with a 65-page limit (64-page version without appendices and with 45 references). This section describes the new 64-page version, which replaces both.
+
+- **Only deletions.** Every sentence that is still in the report is exactly as you wrote it, in the same order. Nothing was re-worded or added. Besides deletions, the only characters changed are numbers that pointed to renumbered parts (16.6) and the two label marks in 16.7. Six citations of removed works were deleted from sentences that stay (16.8).
+- **Pages: 104 → 64** (Overleaf, pdfTeX: 64 pages, no errors).
+
+| Part | Before | Now |
+|---|---|---|
+| Front pages (title to Table of Contents) | 15 (i–xv) | 12 (i–xii) |
+| Chapter I Introduction | 6 | 4 (pages 1–4) |
+| Chapter II Literature Review | 9 | 5 (pages 5–9) |
+| Chapter III Research Methodology | 11 | 7 (pages 10–16) |
+| Chapter IV System Design and Implementation | 13 | 8 (pages 17–24) |
+| Chapter V Results, Evaluation and Discussion | 34 | 19 (pages 25–43) |
+| Chapter VI Conclusion and Future Work | 3 | 2 (pages 44–45) |
+| References | 7 (80 works) | 2 (pages 46–47, 30 works) |
+| Appendices (title page, A and B) | 6 | 5 (pages 48–52) |
+| **Total** | **104** | **64** |
+
+### 16.0 What is different from the 64-page version
+
+- **Appendices (your point 9):** included again at the end, after the References: the APPENDICES title page, Appendix A Example SQL Queries and Appendix B Reproducing and Deploying the Project. Three things in them pointed to parts that are no longer in the report, so they were deleted: “of Figure 4.4” (the star-schema figure is deleted), the section “Running the algorithm study” (the nine-algorithm study, old Section 5.3, is deleted) and “(Figure 4.8)” (the deployment figure is deleted).
+- **Kept again because the appendices are back:** section 1.8 Structure of the report; the last sentence of the Chapter I introduction (“Finally, the chapter provides an outline for the six chapters of the report.”); and the paragraph in 4.4 Dimensional data store that points to Appendix A (“As a star schema, the data can also be queried directly in SQL. Appendix A contains …”).
+- **References (your point 8):** 45 → 30 works on 2 pages (16.8).
+- **Deleted in addition**, to make room for the appendices: section Validity and reliability (old 3.10), and the sentences marked “new” in 16.4. The figures and tables are the same as in the 64-page version.
+
+### 16.1 Sections deleted
+
+Each line was deleted with everything in it (text, figures, tables, sub-sections). Old numbers as in the 104-page report.
+
+| Chapter | Old number | Title |
+|---|---|---|
+| I | 1.2 | Motivation |
+| I | 1.7 | Significance of the study |
+| II | 2.11 | Engineering and evaluating analytical systems |
+| II | 2.13 | Core textbooks |
+| III | 3.5.1 | Data type conversion and validation |
+| III | 3.5.3 | Duplicate removal |
+| III | 3.5.5 | Normalization and encoding |
+| III | 3.8 | Two complementary modelling studies |
+| III | 3.9 | Tools and environment |
+| III | 3.10 | Validity and reliability |
+| V | 5.1.5 | Distributions and relationships |
+| V | 5.1.7 | Summary of exploratory findings |
+| V | 5.2.1.3 | Recursive multi-step results |
+| V | 5.2.1.5 | What drives the forecasts? |
+| V | 5.2.5 | Summary of model evaluation |
+| V | 5.3 | Algorithm-level study of nine machine-learning methods (with its 15 sub-sections) |
+| Appendix B | B.3 | Running the algorithm study (how to run the nine-algorithm study, which is deleted) |
+
+### 16.2 Figures
+
+Deleted (14):
+
+| Old Figure | Caption |
+|---|---|
+| Figure 4.1 | Use-case view of the framework: the analyst operates the pipeline, managers consume its results |
+| Figure 4.3 | Sequence of calls in one run of the pipeline and the artefacts exchanged |
+| Figure 4.4 | Star schema of the analytical data store |
+| Figure 4.6 | Dashboard page 5 – 12-month demand forecast with its 80% interval |
+| Figure 4.7 | Project website on GitHub Pages, linking the dashboard, report and code |
+| Figure 4.8 | Continuous deployment: one push updates both the dashboard and the website |
+| Figure 5.4 | Spearman correlation matrix of the main numeric variables |
+| Figure 5.6 | Company monthly units: actual values and competing forecasts over the test period |
+| Figure 5.7 | Permutation importance for the best forecasting model (left) and mean absolute SHAP values for XGBoost (right) |
+| Figure 5.12 | Time-ordered protocol used by every supervised experiment in this section |
+| Figure 5.13 | Linear regression: the learned line with one input (left); predicted versus actual units and the error distribution on the test period (right) |
+| Figure 5.14 | Logistic regression: the sigmoid link (left); confusion matrix and ROC curve on the test period (right) |
+| Figure 5.15 | Decision tree: tuning the depth on 2024 (top); the top levels of the final tree (bottom) |
+| Figure 5.16 | K-means: elbow and silhouette for K = 2,...,8 (left); products and cluster centres on the first two principal components (right) |
+
+Kept (12), with their new numbers:
+
+| Old | New | Caption |
+|---|---|---|
+| Figure 2.1 | Figure 2.1 | Conceptual framework: from raw data to business decisions |
+| Figure 3.1 | Figure 3.1 | Project lifecycle, adapted from CRISP-DM |
+| Figure 4.2 | Figure 4.1 | Layered architecture of the intelligent analytics framework |
+| Figure 4.5 | Figure 4.2 | Dashboard page 1 – Executive overview: KPI cards and monthly sales trend |
+| Figure 5.1 | Figure 5.1 | Monthly net sales with 12-month moving average (top) and monthly units sold (bottom) |
+| Figure 5.2 | Figure 5.2 | Seasonal index by month (top) and year $\times$ month heat map of net sales (bottom) |
+| Figure 5.3 | Figure 5.3 | Share of net sales by category (left) and Pareto curve of products (right) |
+| Figure 5.5 | Figure 5.4 | Test RMSE of all forecasting models (left; best model highlighted, baselines in grey) and actual versus predicted units for the best model (right) |
+| Figure 5.8 | Figure 5.5 | Net sales outlook for October 2026 – September 2027 with 80% prediction interval |
+| Figure 5.9 | Figure 5.6 | ROC curves of all classifiers (left) and confusion matrix of the best model (right) for large-order classification |
+| Figure 5.10 | Figure 5.7 | Silhouette score by number of clusters (left); products (centre) and market cells (right) projected onto the first two principal components |
+| Figure 5.11 | Figure 5.8 | Daily net sales, expected level and detected anomalies |
+
+### 16.3 Tables
+
+Deleted (1):
+
+| Old Table | Caption |
+|---|---|
+| Table 2.1 | Summary of key literature and its use in this project |
+
+Kept (9), with their new numbers:
+
+| Old | New | Caption |
+|---|---|---|
+| Table 3.1 | Table 3.1 | The Research Design Choices – Reflected through the Layers of [ref]. |
+| Table 3.2 | Table 3.2 | Dataset profile and data-quality validation results |
+| Table 4.1 | Table 4.1 | Functional requirements and their implementation |
+| Table 4.2 | Table 4.2 | Non-functional requirements and how they were verified |
+| Table 5.1 | Table 5.1 | Annual performance summary, 2020–2026 |
+| Table 5.2 | Table 5.2 | Monthly product-demand forecasting: test-set performance (one-step-ahead, Jan 2025–Sep 2026) |
+| Table 5.3 | Table 5.3 | Large-order classification ($\geq$10 units): test-set performance, 2025–2026 |
+| Table 5.4 | Table 5.4 | Product portfolio segments (K-Means, k=5) |
+| Table 5.5 | Table 5.5 | Decisions on the research hypotheses |
+
+### 16.4 Sentences and paragraphs deleted
+
+Shown as the first words … last words of what was deleted. “Where” is the section in the new report.
+
+**Abstract**
+
+| Where | What | Deleted |
+|---|---|---|
+| Abstract | sentence | For each of the nine supervised models a separate experiment is performed to independently verify the results. |
+
+**Chapter I Introduction**
+
+| Where | What | Deleted |
+|---|---|---|
+| 1.1 Context of the study | sentence(s) | The number of each decision is small but the total value of … the total profitability of the company. |
+| 1.1 Context of the study | sentence(s) | They sell single-serve muffins, and layer cake slices, pound cakes, Swiss rolls, … and also online through e-commerce portals. |
+| 1.1 Context of the study | sentence(s) | Given the nature of this data, it is too large and complex … using open-source software within a laptop. |
+| 1.1 Context of the study | sentence(s) | This makes a perfect test case to develop and present a framework for intelligent data analysis for businesses. |
+| 1.2 Problem statement | sentence(s) | It is rare that organizations provide any explanation of why something happened … expected to happen in the future. |
+| 1.2 Problem statement | sentence(s) | These historical reports do little more than to reveal a flood of details hidden in the data. |
+| 1.5 Research hypotheses | sentence(s) | All hypotheses are tested using methods described in Chapter 3. |
+| 1.6 Scope | sentence(s) | The main business domain as defined by the proposal for this paper … work has concentrated on sales analytics. |
+| 1.6 Scope | sentence(s) | A complete working prototype for all of the above problems has been … and other similar organizations as well. |
+| 1.7 Contributions | list point | • An algorithm-level study of the nine algorithms that were listed in … the results of the said experiment. |
+
+**Chapter II Literature Review**
+
+| Where | What | Deleted |
+|---|---|---|
+| Chapter II introduction | sentence(s) (new) | Each of the main methods has been studied in some detail using … for a number of the models. |
+| 2.1 Business intelligence and analytics | sentence(s) (new) | [ref] examine practices of companies that compete on the basis of analytics, … as contrast to stand alone projects. |
+| 2.1 Business intelligence and analytics | sentence(s) (new) | [ref] explain how to organize an organization to support Analytics at three levels of activity, namely, descriptive, predictive, and prescriptive. |
+| 2.1 Business intelligence and analytics | sentence(s) | However, the work at Descriptive, Predictive, and Prescriptive Analytics as described in … at the three levels of activity. |
+| 2.1 Business intelligence and analytics | paragraph | Several authors have emphasized the importance of data-analytic thinking. A business problem … be evaluated on its own merits. |
+| 2.2 Process models for analytics projects | sentence(s) | The ten-phase plan for analytics presented in the project proposal for this … it is a refinement of CRISP-DM. |
+| 2.2 Process models for analytics projects | sentence(s) | The knowledge-discovery process in the data mining processes presented by [ref] also … two-phases approach of the knowledge-discovery process. |
+| 2.3 Data quality and preprocessing | sentence(s) | Data is rarely 100% ready for analysis, and most of the textbooks … moving on to the actual modeling. |
+| 2.3 Data quality and preprocessing | sentence(s) | As mentioned previously, [ref] provide a comprehensive view of handling missing data. … of outliers and noise in data. |
+| 2.3 Data quality and preprocessing | sentence(s) | [ref] also stress that how one constructs and encodes predictors can often … model that is used for prediction. |
+| 2.3 Data quality and preprocessing | sentence(s) | [ref] also stressed the importance of so called “tidy data” where every … designed for this study organizes data. |
+| 2.3 Data quality and preprocessing | paragraph | Outlier treatment needs to be treated with care. First, it is important … flagged and included in subsequent analyses. |
+| 2.4 Data warehousing | sentence(s) (new) | A framework for solving business problems using data mining is presented in this book. |
+| 2.4 Data warehousing | sentence(s) (new) | Data systems, in general, are discussed by [ref]. |
+| 2.4 Data warehousing | sentence(s) (new) | In addition to this, the simple, stable file format used for the … stages of processing is also considered. |
+| 2.5.2 Machine-learning methods | sentence(s) | K-nearest neighbours can also be utilized by treating the historical cases as … as sample size increases, per [ref]). |
+| 2.5.2 Machine-learning methods | sentence(s) | Further reading regarding implementation of such models within the scope of predictive … subject by [ref], [ref], and [ref]. |
+| 2.5.4 Accuracy measures | sentence(s) | The report will thus list the average of the absolute errors (MAE), … tested methods versus the simple benchmarks. |
+| 2.6 Classification and evaluation | sentence(s) (new) | The decision threshold for a classification model can be set on a … specific business case at hand [ref]. |
+| 2.7 Clustering and segmentation | sentence(s) | Other methods for forming hierarchical clusters (agglomerative, or top-down) include the method … normal distribution, as introduced by [ref]. |
+| 2.8 Anomaly detection | sentence(s) | Related to rule-based methods for unusual cases, the application of such an approach is also described in this thesis. |
+| 2.9 Explainable machine learning | sentence(s) (new) | Permutation importance of individual input features [ref] has been a means to … the input features of that prediction. |
+| 2.9 Explainable machine learning | sentence(s) | In fact, models can be split into two groups: those that are … fact using various post-hoc methods [ref]. |
+| 2.10 Dashboards and visual decision support | sentence(s) | [ref] would have added even more to data-ink ratio. The work here … few words as possible, following [ref]. |
+| 2.10 Dashboards and visual decision support | sentence(s) (new) | A number of free, open-source tools now exist for data scientists to … language and publish them without cost. |
+| 2.10 Dashboards and visual decision support | sentence(s) | The basic libraries for data science are pandas [ref], scikit-learn [ref] for … and the Streamlit [ref] application builder. |
+| 2.11 Conceptual framework of the study | sentence(s) | A feedback loop completes the pipeline above. The outcomes of the decisions … opposed to a non repeatable analysis. |
+
+**Chapter III Research Methodology**
+
+| Where | What | Deleted |
+|---|---|---|
+| Chapter III introduction | sentence(s) (new) | It also explains the preprocessing steps, the feature engineering, the evaluation and the statistical methods that were applied in this study. |
+| Chapter III introduction | sentence(s) | This chapter also describes the tools that were used in this research … ethical considerations of this research study. |
+| 3.1 Research approach | sentence(s) (new) | The framework is developed and rigorously evaluated against specific evaluation criteria for the business problem at hand. |
+| 3.1 Research approach | sentence(s) | In general, the output of design-science research has to address a relevant … well as to managers of companies. |
+| 3.3 Problem definition | paragraph (new) | Four analytical problems from the business problems are presented in this section. |
+| 3.4 Data | sentence(s) | The information captured in each of the transactions includes product identity, date, … realization after offering discount to customers. |
+| 3.4 Data | sentence(s) | Other important fields of information captured in each of the transactions include … of distribution and types of customers. |
+| 3.4.1 Dataset profile and validation | sentence(s) | The five products introduced after 2020 are Lachcha Semai, two types of breads, a Croissant and a Cappuccino Muffin Gift Pack. |
+| 3.5 Preprocessing pipeline | paragraph | This pipeline is written to work with very dirty data. It's actually … the pipeline correctly fixes them up. |
+| 3.5.1 Missing-value treatment | paragraph | The robustness of the sales value derivation (by the accounting identities for … by several units in each order. |
+| 3.5.2 Outlier detection and treatment | sentence(s) (new) | A z-score is very right skewed. |
+| 3.5.2 Outlier detection and treatment | sentence(s) | We decide to go with a per-product approach by computing the IQR … product Y it would be fine). |
+| 3.6.2 Hyper-parameter tuning | sentence(s) | For classification models a threshold on the predicted probability was also tuned … model trained on the years 2020–2023. |
+| 3.6.3 Metrics | paragraph | WAPE = (1/n) * $\sum$((y_i – $\hat{y}_i$) / y_i) * 100 for … given product in a given month. |
+| 3.6.3 Metrics | sentence(s) | For the clustering task the typical measures for assessing cluster quality such … with planted errors of known type. |
+| 3.6.4 Benchmarks | sentence(s) (new) | The majority-class rule is used as a benchmark for the classification tasks. |
+| 3.7 Statistical analysis | sentence(s) (new) | We use the conventions of [ref] for assessing the strength of the relationships found. |
+| 3.8 Ethical considerations | sentence(s) (new) | All forecasts will be treated with skepticism and not put directly into practice. |
+| 3.9 Chapter summary | sentence(s) (new) | The methodology presented in Chapter 3 of this book is implemented as a working system in Chapter 4 of this book. |
+
+**Chapter IV System Design and Implementation**
+
+| Where | What | Deleted |
+|---|---|---|
+| 4.1 Requirements analysis | paragraph | The system described in this proposal will have two categories of users … the recommendations generated by the system. |
+| 4.2 Architecture of the framework | sentence(s) | For example, one could replace the Streamlit dashboard with a Power BI dashboard that reads from the same SQLite store. |
+| 4.2 Architecture of the framework | bullet list | • the cleaned dataset (data/processed) and the warehouse (data/warehouse/dancake.db); • metrics are … the dashboard and the website (data/dashboard). |
+| 4.3 Module design | paragraph | Figure 4.3 shows the order in which the orchestrator calls the modules and the artefacts that pass between them. |
+| 4.5.1 Design goals | sentence(s) | Also average order value as well as discount rate and year-to-date growth are clearly depicted on this page. |
+| 4.5.1 Design goals | sentence(s) (new) | All decoration that does not contain data (such as 3-D plots, gauges, etc.) has been avoided, following [ref]. |
+| 4.5.2 Implementation | sentence(s) | Importantly, every filter application results in exact results. |
+| 4.5.2 Implementation | sentence(s) | The data for the different pages are all cached in memory after first load. |
+| 4.5.2 Implementation | sentence(s) | All the pages can be reached via different web URLs — for example the forecast page via ?page=forecast. |
+| 4.5.2 Implementation | sentence(s) | All the figures here were automatically captured from the running application using … updated whenever the underlying data changes. |
+| 4.5.3 Walk-through of the dashboard | paragraph | Next the demand forecast page (Figure 4.6) shows a 12-month outlook of … results of classification and clustering tasks. |
+| 4.5.3 Walk-through of the dashboard | paragraph | Control and action. The anomaly monitor charts the actual versus expected sales … specific actions that should be undertaken. |
+| 4.6.1 Live system | sentence(s) | In contrast to the raw transaction file that is not included in … with a private GitHub e-mail address. |
+| 4.6.2 Continuous deployment | sentence(s) | The only thing to note is that on the free tier the … fine for a monthly planning tool). |
+| 4.6.2 Continuous deployment | paragraph | This procedure can be followed after a custom domain name has been … complete the deployment for your project. |
+| 4.7 Testing and quality assurance | sentence(s) | Each model is tested against its baseline and thus a broken feature … the naive rule for some reasons. |
+
+**Chapter V Results, Evaluation and Discussion**
+
+| Where | What | Deleted |
+|---|---|---|
+| Chapter V introduction | sentence(s) | In Section 5.3, we present and discuss results for all nine algorithms … a decision on the hypotheses tested. |
+| 5.2.3 (ii) Market segments | paragraph | As noted above, the average silhouette value for this clustering is 0.234 … for these small samples of features. |
+| 5.3 Decision-support insights | list point | • Portfolio (What happened). Muffin is the largest category, accounting for 22.4% … rationalizing or repositioning the C-class products. |
+| 5.3 Decision-support insights | list point | • Market (Segmentation). The 'Emerging high-growth cells' segment consists of 19 region-channel-customer … company to the emerging high-growth cells. |
+| 5.6 Discussion: answers to the research questions | sentence(s) | The algorithm-level evaluation in Section 5.3 showed that even a simple feature … a ROC-AUC of 0.690 to 0.718. |
+| 5.6 Discussion: answers to the research questions | sentence(s) | As such, application of segmentation provides two types of views, that of … single-serves of value & niche lines). |
+| 5.6 Discussion: answers to the research questions | sentence(s) | Results have been published on free platforms (summary website and dashboard). Results … been completed and is now live. |
+
+**Chapter VI Conclusion and Future Work**
+
+| Where | What | Deleted |
+|---|---|---|
+| 6.1 Summary of the study | sentence(s) | Furthermore, the potential of each of the nine methods promised by the … obtained using the overall framework (O3). |
+| 6.2 Future work | paragraph | MLOps (https://mlops.ai/): versioning of data and models, tracking of the accuracy of … on a test-set starts to drift. |
+| 6.2 Future work | paragraph | Causal evaluation of the impact of promotions via controlled (before-and-after)-experiments on their effect. |
+| 6.2 Future work | paragraph | Advanced models: Hierarchical Reconciliation of product level time-series and corresponding region-level and … data in higher granularity are accumulated. |
+| 6.2 Future work | paragraph | Generative-AI assistant: With Generative-AI assistance, a manager can ask a question such … the framework's data and relevant metrics. |
+
+### 16.5 Short phrases deleted because they pointed to deleted parts
+
+| Where | Deleted words |
+|---|---|
+| Chapter I introduction | “and presents the motivations behind the work” |
+| 4.4 Dimensional data store | “, shown in Figure 4.4” |
+| 5.2.1 (iii) Company-level forecasting and model reconciliation | “(Figure 5.6)” |
+| 5.8 Chapter summary | “Algorithm-level study achieved same results and so” |
+| Appendix A (Example SQL Queries) | “of Figure 4.4” (new) |
+| Appendix B, B.3 Free deployment (as carried out) | “(Figure 4.8)” (new) |
+
+### 16.6 Numbers corrected in the text
+
+Chapter, section, figure and table numbers, the Table of Contents, the List of Figures and the List of Tables are renumbered by LaTeX. These numbers are typed in your text, so they were corrected by hand:
+
+| Where | Was | Now |
+|---|---|---|
+| 1.3 Research questions | Section 5.7 | Section 5.6 |
+| 1.5 Research hypotheses | Section 5.6 | Section 5.5 |
+| 4.5.3 Walk-through of the dashboard | Figure 4.5 | Figure 4.2 |
+| 5.2.1 (ii) One-step-ahead results | Figure 5.5 | Figure 5.4 |
+| 5.2.1 (iv) Twelve-month outlook | Figure 5.8 | Figure 5.5 |
+| 5.2.2 Large-order classification | Figure 5.9 | Figure 5.6 |
+| 5.2.3 (i) Product portfolio | Fig. 5.10 | Fig. 5.7 |
+| 5.2.4 (i) Daily monitoring | Figure 5.11 | Figure 5.8 |
+| 5.5 Hypothesis testing results | Section 1.6 | Section 1.5 |
+| 5.6 Discussion: answers to the research questions (RQ6) | Section 3 | Section 4.5.1 (your choice of 20 December: the section with the three management questions, Design goals, item (iii). In the 49-page version this section was 4.4.1; Module design is kept now, so it is 4.5.1 again) |
+
+Reference list: only works that are still cited are listed, so it went from 80 to 30 works (16.8), numbered [1], [2], ... in the order they are first cited (IEEE style).
+
+### 16.7 Roman numerals under the sub-titles
+
+- **Sub-sub-headings** were numbered 5.2.1.1, 5.2.1.2, ... They are now numbered (i), (ii), (iii), ... under each sub-title. One line was added to `thesis.tex`: `\renewcommand{\thesubsubsection}{(\roman{subsubsection})}`. Now:
+  - 5.1.1 Overall performance and growth: (i) Where does growth come from?; (ii) Is demand sensitive to price?
+  - 5.2.1 Monthly demand forecasting: (i) Set-up; (ii) One-step-ahead results; (iii) Company-level forecasting and model reconciliation; (iv) Twelve-month outlook
+  - 5.2.3 Segmentation: (i) Product portfolio; (ii) Market segments
+  - 5.2.4 Anomaly detection: (i) Daily monitoring; (ii) Transaction screening
+- **Section 1.2 Problem statement** and **Section 1.7 Contributions:** the bullet points are now (i), (ii), (iii), (iv).
+- **Section 5.3 Decision-support insights:** two of the ten points were deleted, so the points are numbered again (i)–(viii).
+- **Labels:** in Section 1.3 “RQ6:” is now “RQ6.” and in Section 1.5 “H7:” is now “H7.”, the same as RQ1.–RQ7. and H1.–H7.
+- Lists that already had roman numerals keep them. RQ1–RQ7, O1–O4 and H1–H7 stay as they are (they are names, not list numbers).
+
+### 16.8 References: 30 important works on 2 pages
+
+You allowed about 30 important references on 1 or 2 pages. The 64-page version cited 45 works. 15 less important works were taken out, so 30 remain, numbered [1]–[30] in the order they are first cited (IEEE style). A work is taken out only where the sentence that cites it was deleted anyway, or where its citation stands next to another citation that stays.
+
+Taken out (15):
+
+| Work | How |
+|---|---|
+| Davenport (2007), *Competing on Analytics: The New Science of Winning* | cited in a deleted sentence (2.1 Business intelligence and analytics) |
+| Sharda (2018), *Business Intelligence, Analytics, and Data Science: A Managerial Perspective* | cited in a deleted sentence (2.1 Business intelligence and analytics) |
+| Kleppmann (2017), *Designing Data-Intensive Applications* | cited in a deleted sentence (2.4 Data warehousing) |
+| Schölkopf (2002), *Learning with Kernels: Support Vector Machines, Regularization, Optimization, and Beyond* | its citation was deleted in 2.5.2 Machine-learning methods; the other citation there stays |
+| Kuhn (2013), *Applied Predictive Modeling* | cited in a deleted sentence (2.6 Classification and evaluation) |
+| Tan (2019), *Introduction to Data Mining* | its citation was deleted in 2.7 Clustering and segmentation; the other citation there stays |
+| Lundberg (2017), *A unified approach to interpreting model predictions* | cited in a deleted sentence (2.9 Explainable machine learning) |
+| Little (2019), *Statistical Analysis with Missing Data* | its citation was deleted in 2.11 Conceptual framework of the study; the other citation there stays; cited in the deleted section Validity and reliability |
+| Molnar (2022), *Interpretable Machine Learning: A Guide for Making Black Box Models Explainable* | its citation was deleted in 2.11 Conceptual framework of the study; the other citation there stays |
+| Creswell (2018), *Research Design: Qualitative, Quantitative, and Mixed Methods Approaches* | its citation was deleted in 3.2 Research philosophy and design (Table 3.1, row “Methodological choice”) |
+| Peffers (2007), *A design science research methodology for information systems research* | its citation was deleted in 3.2 Research philosophy and design; the other citation there stays |
+| Cohen (1988), *Statistical Power Analysis for the Behavioral Sciences* | cited in a deleted sentence (3.7 Statistical analysis) |
+| Shadish (2002), *Experimental and Quasi-Experimental Designs for Generalized Causal Inference* | cited in the deleted section Validity and reliability |
+| Wohlin (2012), *Experimentation in Software Engineering* | cited in the deleted section Validity and reliability |
+| Tufte (2001), *The Visual Display of Quantitative Information* | cited in a deleted sentence (4.5.1 Design goals) |
+
+Kept (30), in the order of the new list: [1] Hyndman (2021), *Forecasting: Principles and Practice*; [2] Chen (2012), *Business intelligence and analytics: From big data to big impact*; [3] Shearer (2000), *The CRISP-DM model: The new blueprint for data mining*; [4] García (2015), *Data Preprocessing in Data Mining*; [5] Kaufman (2012), *Leakage in data mining: Formulation, detection, and avoidance*; [6] Kimball (2013), *The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling*; [7] Holt (1957), *Forecasting seasonals and trends by exponentially weighted moving averages*; [8] Winters (1960), *Forecasting sales by exponentially weighted moving averages*; [9] Box (2015), *Time Series Analysis: Forecasting and Control*; [10] Montgomery (2021), *Introduction to Linear Regression Analysis*; [11] Breiman (1984), *Classification and Regression Trees*; [12] Chen (2016), *XGBoost: A scalable tree boosting system*; [13] Cortes (1995), *Support-vector networks*; [14] Makridakis (2018), *Statistical and machine learning forecasting methods: Concerns and ways forward*; [15] Bergmeir (2012), *On the use of cross-validation for time series predictor evaluation*; [16] Athanasopoulos (2009), *Hierarchical forecasts for Australian domestic tourism*; [17] Hyndman (2006), *Another look at measures of forecast accuracy*; [18] MacQueen (1967), *Some methods for classification and analysis of multivariate observations*; [19] Kaufman (1990), *Finding Groups in Data: An Introduction to Cluster Analysis*; [20] Liu (2008), *Isolation forest*; [21] Sculley (2015), *Hidden technical debt in machine learning systems*; [22] Few (2013), *Information Dashboard Design: Displaying Data for At-a-Glance Monitoring*; [23] Hevner (2004), *Design science in information systems research*; [24] Saunders (2019), *Research Methods for Business Students*; [25] Wooldridge (2020), *Introductory Econometrics: A Modern Approach*; [26] Field (2018), *Discovering Statistics Using IBM SPSS Statistics*; [27] Sommerville (2016), *Software Engineering*; [28] Shmueli (2010), *To explain or to predict?*; [29] Breiman (2001), *Random forests*; [30] Brooke (1996), *SUS: A `quick and dirty' usability scale*.
+
+- **Spacing:** the reference list is now single spaced, as the note in your template's `thesis.tex` says (“Bibliography must be single spaced”), with 3 pt between the entries, so that the 30 works fit on 2 pages. Two lines were added around `\bibliography{bibfile}`: `\begin{singlespace}` with `\setlength{\bibsep}{3pt}`, and `\end{singlespace}`.
+
+### 16.9 List of Abbreviations and List of Notations
+
+- Abbreviations deleted because they no longer appear in the report (8): CAGR (Compound Annual Growth Rate); GT / MT (General Trade / Modern Trade); HW (Holt–Winters exponential smoothing); OLS (Ordinary Least Squares); OOB (Out-of-Bag (random forest validation)); PCA (Principal Component Analysis); RBF (Radial Basis Function (kernel)); XAI (Explainable Artificial Intelligence).
+- Notations deleted for the same reason (3): μ̃ₖ (smoothed target encoding of level k); ν (learning rate of gradient boosting); C (penalty parameter of the support vector machine).
+
+### 16.10 Please check these yourself
+
+- Chapter V introduction: one sentence started with the deleted nine-algorithm study and then announced the insights, the system evaluation and the hypothesis tests (“In Section 5.3, we present and discuss results for all nine algorithms individually, …”). The whole sentence was deleted, so the introduction now names only Sections 5.1 and 5.2.
+- Section 4.5.1 points to itself: “meets five goals as presented in Section 4.5.1”. Left as written.
+- Section 2.11 says “(see Figure 2.1 above)” and Section 3.4.1 says “The above Table 3.2”, but the figure and the table are printed just after the text. Left as written.
+- Section 3.3 Problem definition now starts with its list (i)–(iv), because its one-sentence introduction (“Four analytical problems from the business problems are presented in this section.”) was deleted.
+- Table 3.1, row “Methodological choice”: “All evidence is numerical: transactions, metrics and test statistics” no longer has a citation, because that work was taken out of the references (16.8).
+
+### 16.11 Files
+
+- Changed: `thesis.tex` (the roman-numeral line; the unused abbreviation and notation rows; the reference list single spaced), `Abstract/Abstract.tex`, `Chap1/Chapter1.tex` – `Chap6/Chapter6.tex` and `Appendices/Appendices.tex`.
+- Not changed and still in the project, but no longer used: the picture files of the deleted figures. Nothing was deleted from the Overleaf project.
+- Overleaf (https://www.overleaf.com/project/6b191a19130d22f840e2826e): the nine changed files were uploaded on 20 December 2026 and compiled with pdfTeX: 64 pages, no errors, no missing references or citations. The only warnings are 10 “Overfull \hbox” lines (9 figures and tables are about 2 cm wider than the text area, as before, and one line of SQL code in Appendix A is 1.4 mm wider; the code is unchanged) and 2 “Underfull \hbox” lines (the long web addresses in Appendix B, as in the 104-page version). Overleaf’s font is slightly narrower than the one used for `thesis.pdf` on this computer, so section 2.11 starts on page 8 there instead of page 9; everything else is on the same pages.

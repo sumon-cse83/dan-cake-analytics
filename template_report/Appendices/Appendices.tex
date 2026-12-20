@@ -1,7 +1,7 @@
 \appendix{Example SQL Queries}
 \addcontentsline{toc}{chap}{\protect\numberline{\hbox{ }\hfill\bf A.\hspace{5pt}}{\bf Example SQL Queries}}
 
-The queries run on the SQLite star schema of Figure~4.4 (\texttt{data/\penalty0\relax{}warehouse/\penalty0\relax{}dancake.db}), reproduce key figures of Section~5.1 and work with little or no change in PostgreSQL, MySQL or Power BI.
+The queries run on the SQLite star schema (\texttt{data/\penalty0\relax{}warehouse/\penalty0\relax{}dancake.db}), reproduce key figures of Section~5.1 and work with little or no change in PostgreSQL, MySQL or Power BI.
 
 \begin{center}
 \textbf{Listing A.1:} Analytical SQL queries on the star schema
@@ -100,19 +100,6 @@ streamlit run dashboard/app.py    # open http://localhost:8501
 \end{verbatim}
 \end{singlespace}
 
-\section{Running the algorithm study}
-
-Each experiment of Section~5.3 is a separate script. They can be run in order, or step by step in VS Code by clicking \textit{Run Cell} above each \texttt{\# \%\%} marker. The export script then refreshes the tables, numbers and figures of Section~5.3.
-
-\begin{singlespace}\scriptsize
-\begin{verbatim}
-python algorithms/01_linear_regression.py      # ... up to 09_kmeans_clustering.py
-python algorithms/export_to_report.py          # update report tables and numbers
-python tools/capture_screenshots.py            # refresh dashboard screenshots
-                                                # (dashboard running on port 8510)
-\end{verbatim}
-\end{singlespace}
-
 \section{Free deployment (as carried out)}
 
 \begin{itemize}[leftmargin=3.2em, labelwidth=2.7em, labelsep=0.5em, align=left]
@@ -126,7 +113,7 @@ python -m dancake.website --dashboard-url https://dan-cake-analytics.streamlit.a
                           --repo-url https://github.com/sumon-cse83/dan-cake-analytics
 \end{verbatim}
 \end{singlespace}
-    \item[(v)] Every later \texttt{git pushes} to \texttt{main} redeploys both the dashboard and the website automatically (Figure 4.8).
+    \item[(v)] Every later \texttt{git pushes} to \texttt{main} redeploys both the dashboard and the website automatically.
 \end{itemize}
 
 \section{Re-using the framework for another project}
