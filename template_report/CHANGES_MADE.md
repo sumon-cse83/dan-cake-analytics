@@ -699,3 +699,11 @@ Kept (30), in the order of the new list: [1] Hyndman (2021), *Forecasting: Princ
 - Changed: `thesis.tex` (the roman-numeral line; the unused abbreviation and notation rows; the reference list single spaced), `Abstract/Abstract.tex`, `Chap1/Chapter1.tex` – `Chap6/Chapter6.tex` and `Appendices/Appendices.tex`.
 - Not changed and still in the project, but no longer used: the picture files of the deleted figures. Nothing was deleted from the Overleaf project.
 - Overleaf (https://www.overleaf.com/project/6b191a19130d22f840e2826e): the nine changed files were uploaded on 20 December 2026 and compiled with pdfTeX: 64 pages, no errors, no missing references or citations. The only warnings are 10 “Overfull \hbox” lines (9 figures and tables are about 2 cm wider than the text area, as before, and one line of SQL code in Appendix A is 1.4 mm wider; the code is unchanged) and 2 “Underfull \hbox” lines (the long web addresses in Appendix B, as in the 104-page version). Overleaf’s font is slightly narrower than the one used for `thesis.pdf` on this computer, so section 2.11 starts on page 8 there instead of page 9; everything else is on the same pages.
+
+## 17. Certificate page: doubled word "Professor" deleted (21 December 2026)
+
+Your instruction: on the certificate page, delete the word “Professor” before “Dr. Fahima Tabassum”, because the word was typed twice.
+
+- **Board of Examiners, third name:** “Professor Dr. Fahima Tabassum” is now “Dr. Fahima Tabassum”. Her title on the next line, “Professor, IIT, JU”, stays, as for the other examiners.
+- **File changed:** `FrontMatter/certificate.tex` (one line). Nothing else changed; the report is still 64 pages.
+- **Overleaf:** the file was uploaded on 21 December 2026 and compiled with pdfTeX: 64 pages, no errors.
